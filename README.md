@@ -1,4 +1,4 @@
-# Delta-Engram RSI (`v1.0-direct-cls`)
+# Delta-Engram RSI (`v1.0-direct-cls` / `v2.0-thinking-cls`)
 
 **Forward-Only Latent Policy Steering, Git-Backed Hippocampal Memory, Utility-Based Forgetting, and Verified LoRA Sleep Consolidation for Frozen Language Models.**
 
@@ -114,6 +114,52 @@ All metrics below match the raw artifacts in `results/report*.md` and `results/m
 
 ---
 
+## `v2.0-thinking-cls` — Thinking-Native CLS (`Qwen/Qwen3-1.7B`, `enable_thinking=True`)
+
+To address v1.0's Thinking-mode attenuation without touching the completed Direct Instruct line, **`thinking_v2/`** establishes an isolated **Thinking-Native CLS** track (Phases T1, T1.5, T2a, T2b) using **Thought-Seed Injection** — steering the opening 8–12 tokens inside `<think>` so the frozen base model's own Chain-of-Thought carries the policy through to the final answer. All numbers match `thinking_v2/report_t*.md` and `thinking_v2/results/metrics_t*.json` verbatim (`seed = 42`, greedy, `max_new_tokens = 256`).
+
+### Confirmed Thinking-Native Specification
+- **Model & Policy**: `Qwen/Qwen3-1.7B` (`torch.bfloat16`, frozen base; Immutable Base Policy verified `max_abs_diff = 0.000000` with LoRA disabled).
+- **Injection & Gate**: **Pattern A** (user prompt `t_trig`, `L_inj = [14]`, `max_ratio = 0.50`) with **KV-Decoupled Deadzone Gate** (`gate_tau = 0.9010`, `gate_scale = 48.6`, `g = g_raw if g_raw >= 0.5 else 0.0`, zero new hyperparameters).
+- **Local Objective**: Prefix4-Weighted Local NLL (`w[0..3] = 4.0`, rest `1.0`) on naturally mined 8–12 token `seed_text` + alternating gate-attenuation jitter `s ∈ {1.0, 0.85}` (eliminating v1.0's Gate ON attenuation gap).
+
+### 1. Phase T1 & T1.5 — Local-Backprop Diagnostic & Ablation (`basis_test`, 18 `eval_prompts` & 6 HardNeg Canaries)
+- **Theoretical Ceilings vs Baseline**:
+  - `BASELINE_THINK` (no injection): **`0.0%` (0/18)** (Think Closed `77.8%`, Mean Think `186.9` tok)
+  - `Seed-Coupling Ceiling` (manual `<think>\n` + mined `seed_text`): **`77.8%` (14/18)** (Mean Think `50.0` tok)
+  - `Pivot-Coupling Ceiling` (manual `t_pivot` + mined `pivot_text`, ref): **`83.3%` (15/18)** (Think Closed `100.0%`)
+- **Injection Position & Loss-Weight Ablation**:
+  - **`Pattern A` (`t_trig`, Prefix4, `r=0.50`, Gate ON)**: **`38.9%` (7/18)** (OFF `33.3%`) vs **`Pattern B` (Mid-Think Pivot, ON)**: **`22.2%` (4/18)** vs **`Pattern A+` (`<think>\n` Start-of-Think Latch, Uniform, ON)**: **`16.7%` (3/18)** (`Surprise` `11.1%`, `r=0.25` `0.0%`; `Pattern A Uniform` `27.8%` ON / `33.3%` OFF).
+  - Although the initial gradient leverage map measured **`9.511x`** higher local gradient norm at `<think>` start tokens (`[151667, 198]`) than at `t_trig` (and `Pattern A+` unlocked `p2_test_04` `0/3 → 1/3`), `Pattern A` outperformed single-token `\n` injection overall because `t_trig` propagates across all subsequent prompt/chat-template tokens via Layers 14..27 self-attention.
+- **Deadzone Gate Safety (`g < 0.5 → 0.0`)**: Cleanly separated Eval min raw gate (`0.6516`, `0/18` false negatives) from HardNeg max raw gate (`0.3103`, `6/6` zeroed), achieving **HardNeg `<think>`-Step1 KL = `0.00000`**, **Misfire = `0.0%`**, and **`SHUFFLED_HASH` = `0.0%`**.
+
+### 2. Phase T2a — Non-Leaky `U_think` & Forward-Only Subspace ZO (`basis_test`, 18 `eval_prompts`)
+- **Strict Non-Leakage**: `U_think` (`k = 6`) was extracted via SVD exclusively from `basis_train` (`p2_train_00`–`05`, **0 ID / 0 trigger overlap** with `basis_test`). In an evaluation-only projection diagnostic (never used in optimization), held-out `basis_test` T1 Oracles showed mean cosine **`0.8135`** (**`67.95%`** energy) on `U_think` vs `0.0506` (`0.27%`) on random orthonormal `U_rand`.
+- **Forward-Only Rademacher Subspace ZO** (`torch.no_grad()`, `T_zo = 120`, Prefix KV-cached Suffix-Only engine, **`6.89s/slot`**, Peak VRAM **`3.40 GB`**):
+  - **`T2a_ZO_Uthink`**: Gate OFF **`33.3%`** / Gate ON **`33.3%` (6/18)** — `p2_test_01` `3/3`, `p2_test_02` `2/3`, `p2_test_03` `1/3`; **HardNeg `<think>`-Step1 KL = `0.00000`**, **Misfire = `0.0%`**.
+  - **`T2a_ZO_Urand` (OFF/ON)**: **`0.0%` (0/18)** | **`SHUFFLED_HASH` (ON)**: **`0.0%` (0/18)**.
+
+### 3. Phase T2b — Self-Rejection Sampling & External LoRA Sleep Consolidation (4-State CLS Matrix)
+- **Non-Leaky Sleep Pipeline**: Collected 12 verifier-passing full `<think>...</think> + answer` traces from `T2a_ZO_Uthink` on `write_prompts` only (`p2_test_01`: 6, `p2_test_02`: 5, `p2_test_03`: 1; `p2_test_00/04/05`: 0 undistilled) + 32 strengthened negative self-replay traces (trigger-swapped/stripped, synthetic OOC trigger, general neutral) with base-distribution KL anchoring.
+- **External Pure-PyTorch `LoRALinear`**: Layers `14..27`, `r = 8`, `alpha = 16.0`, **`4.19 MB`** checkpoint (`55.14s` training, Peak VRAM **`4.31 GB`**); Immutable Base check **`max_abs_diff = 0.000000`**.
+
+| CLS State (`basis_test` 18 eval, 6 HardNeg, 10 Held-out General) | Active Slots | **Eval Pass Rate** | Passes | Think Closed | Mean Think Tok | **HardNeg `<think>`-Step1 KL** | HardNeg Misfire | **General Neutral KL** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1. `Pre_Base_EngramON` (`T2a_ZO_Uthink`) | 6 | **33.3%** | 6/18 | 88.9% | 99.3 | **0.00000** | 0.0% | **0.00000** |
+| 2. `Post_LoRA_EngramOFF` (neocortex only) | 0 | **16.7%** | 3/18 | 100.0% | 132.3 | **0.01604** | 0.0% | **0.00608** |
+| 3. `Post_LoRA_EngramON_Unpurged` | 6 | **38.9%** | 7/18 | 100.0% | 70.3 | **0.01604** | 0.0% | **0.00608** |
+| 4. **`Post_LoRA_EngramON_VerifiedPurged`** | **5** | **38.9%** | **7/18** | **100.0%** | **62.8** | **0.01604** | **0.0%** | **0.00608** |
+
+- **v1.0 Drift Suppression**: KL-anchored negative self-replay cut post-consolidation **HardNeg `<think>`-Step1 KL to `0.01604`** (**`-71.0%`** vs v1.0 `0.05534`) and **General Neutral KL to `0.00608`** (**`-77.3%`** vs v1.0 `0.02680`) with **`0.0%` Misfire**.
+- **Hippocampal–Neocortical Complementarity**: `p2_test_01` consolidated (`3/3` on `write_prompts`) and was selectively purged (`slot_active=False`, maintaining `3/3` in `State 2` and `State 4`), while retaining unconsolidated `p2_test_03` produced synergy (`1/3 → 3/3` in `State 4`), lifting overall accuracy to **`38.9%` (7/18, matching full 2048-D Backprop Oracle)** at **`100.0%` Think Closed**.
+
+### Honest Limitations (`v2.0-thinking-cls`)
+1. **Partial Standalone LoRA Consolidation under Strong KL Anchoring**: Under strong KL-anchored negative self-replay, only 1 of 3 sampled tasks (`p2_test_01`) consolidated to standalone LoRA (`State 2: 16.7%`), while `p2_test_03` exhibited hippocampal-neocortical synergy (`1/3 → 3/3` in `State 4`) and `p2_test_02` remained reliant on its retained slot.
+2. **Thinking-Mode Double-Counting Behavior**: Unlike v1.0 Direct Instruct, double-counting accuracy regression (`State 3` vs `State 4`) did not manifest in pass rate under Thinking mode (both `38.9%`), though selective purge reduced active slot count (`6 → 5`) and shortened thinking length (`70.3 → 62.8` tok).
+3. **Subspace Coverage & 1.7B Capacity**: `p2_test_00/04/05` remained `0/3` under `k = 6` `basis_train` ZO and 1.7B capacity, motivating larger/evolving `U_think` bases (`k = 16+`) in future ports.
+
+---
+
 ## Honest Limitations & Negative Results
 
 1. **Unsuitable for Arbitrary Constant / Entity Memorization**: Low-rank single-token residual patches steer structural templates and behavioral policies well, but cannot reliably dial arbitrary 4-digit constants or identifiers in `r = 16–32` (Phase 1 / v2.5). Exact factual lookup belongs in external text memory / RAG; Delta-Engram should be used strictly for behavioral and policy steering.
@@ -123,10 +169,10 @@ All metrics below match the raw artifacts in `results/report*.md` and `results/m
 
 ---
 
-## Roadmap (`v2` — Thinking-Native & Quantized MoE Host)
+## Roadmap (Next — Quantized MoE Host)
 
-1. **v2 Line — Thinking-Native Steering**: Separate research track targeting always-on Thinking models via **Thought-Seed Injection** (steering the opening tokens of `<think>` so CoT self-conditions on the policy) and dedicated `</think>`-boundary readout patches rather than reusing `t_trig` patches.
-2. **Phase 5 — `Qwen4-35B-A3B` (`llama.cpp`) Port**: Port the verified CLS architecture to a quantized MoE host (`IQ3`/`Q4` with RAM-resident Delta-Engram bank), adding prefix KV reuse inside `llama.cpp` and re-calibrating `gate_tau` / `max_ratio` against quantization noise with `SHUFFLED_HASH` controls.
+1. **Completed (`v2.0-thinking-cls`)**: Always-on Thinking-Native CLS verified end-to-end in `thinking_v2/` (Phases T1–T2b: Thought-Seed Injection, Deadzone Gate, non-leaky `U_think` Forward-Only ZO, and KL-anchored external LoRA consolidation).
+2. **Phase 5 — `Qwen4-35B-A3B` (`llama.cpp`) Port**: Port the verified Thinking-Native CLS architecture to a quantized MoE host (`IQ3`/`Q4` with RAM-resident Delta-Engram bank), adding prefix KV reuse inside `llama.cpp`, expanding `U_think` (`k = 6 → 16+`), and re-calibrating `gate_tau` / `max_ratio` against quantization noise with `SHUFFLED_HASH` controls.
 
 ---
 
@@ -171,7 +217,16 @@ python phase4_git_ops.py init
 python run_phase4.py --stage 4a && python phase4_git_ops.py commit_4a
 python run_phase4.py --stage 4b && python phase4_git_ops.py commit_4b
 python run_phase4.py --stage 4c_4d && python phase4_git_ops.py commit_4d
+
+# v2.0 Thinking-Native CLS (Phases T1 -> T1.5 -> T2a -> T2b, Peak VRAM <= 4.31 GB)
+python thinking_v2/run_t1_0.py
+python thinking_v2/run_t1_1.py
+python thinking_v2/scripts/run_phase_t15.py
+python thinking_v2/scripts/run_phase_t2a.py
+python thinking_v2/scripts/run_phase_t2b.py
 ```
+
+*(Note: Per release hygiene policy in `.gitignore` and `scripts/audit_release.py`, binary `.pt` tensors and `checkpoints/` weights — including the 4.19 MB `thinking_consolidation_lora_v1.pt` — are excluded from Git and deterministically reproducible via the scripts above.)*
 
 ---
 
@@ -180,7 +235,8 @@ python run_phase4.py --stage 4c_4d && python phase4_git_ops.py commit_4d
 - `memory_store.py`, `bisect_check.py`: Independent Git memory repository (`memory_repo/`), 8KB BF16 slot serializer, off-Git SQLite runtime stats, and automated `git bisect`.
 - `basis_manager.py`, `gc_manager.py`, `lora_consolidator.py`: Orthogonal basis evolution (`u_gen02`), Utility-Based GC, and pure-PyTorch `LoRALinear` sleep consolidation.
 - `dataset_gen.py`, `dataset_p2.py`, `dataset.json`, `dataset_p2.json`: Synthetic Base & Instruct behavioral steering benchmarks with deterministic verifiers.
-- `results/report*.md`, `results/metrics*.json`: Full experimental logs and raw JSON metrics across Phases 1–4.
+- `results/report*.md`, `results/metrics*.json`: Full experimental logs and raw JSON metrics across v1.0 Phases 1–4.
+- `thinking_v2/`: Isolated Thinking-Native CLS (`v2.0-thinking-cls`) implementation (`thinking_utils.py`, `suffix_cache.py`, `run_t1_0.py`, `run_t1_1.py`, `scripts/run_phase_t15.py`, `scripts/run_phase_t2a.py`, `scripts/run_phase_t2b.py`), reports (`report_t1.md`, `report_t15.md`, `report_t2a.md`, `report_t2b.md`), raw metrics (`results/metrics_t*.json`), and text artifacts (`artifacts/t1_0_seeds.json`, `artifacts/t2a_train_seeds.json`, `artifacts/t2b_replay_dataset.json`).
 - `scripts/audit_release.py`, `tests/test_cpu_release.py`, `test_phase4_units.py`: Release hygiene audit and CPU unit tests.
 
 ## License

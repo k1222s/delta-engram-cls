@@ -1,4 +1,4 @@
-# Delta-Engram RSI (`v1.0-direct-cls`)
+# Delta-Engram RSI (`v1.0-direct-cls` / `v2.0-thinking-cls`)
 
 **凍結言語モデルに対する Forward-Only 潜在ポリシーステアリング・記憶専用 Git ストア・効用ベース忘却・検証付き LoRA 睡眠蒸留の CLS 2層記憶実装。**
 
@@ -113,6 +113,52 @@ Delta-Engram の役割を「任意定数の丸暗記」ではなく **「トリ�
 
 ---
 
+## `v2.0-thinking-cls` — 常時 Thinking 対応 CLS（`Qwen/Qwen3-1.7B`, `enable_thinking=True`）
+
+v1.0 の Direct Instruct 完成版を一切改変せず、独立ライン **`thinking_v2/`** にて常時 Thinking モード向けの **Thought-Seed 注入**（`<think>` 冒頭 8–12 トークンを誘導し、凍結モデル自身の思考チェーンで最終回答まで運ばせる方式）による Phase T1・T1.5・T2a・T2b の CLS 閉ループを完結実証しました。以下は `thinking_v2/report_t*.md` および `thinking_v2/results/metrics_t*.json` と完全一致します（`seed = 42`, greedy, `max_new_tokens = 256`）。
+
+### 確定仕様
+- **モデル・原則**: `Qwen/Qwen3-1.7B`（`torch.bfloat16` 完全凍結、Immutable Base Policy：LoRA 無効化時の凍結ベース誤差 **`max_abs_diff = 0.000000`**）。
+- **注入・ゲート**: **Pattern A**（入力プロンプト `t_trig`, `L_inj = [14]`, `max_ratio = 0.50`）＋ **KV 分離 Deadzone Gate**（`gate_tau = 0.9010`, `gate_scale = 48.6`, `g = g_raw if g_raw >= 0.5 else 0.0`、新規ハイパラなし）。
+- **局所目的関数**: モデル自身から採取した 8–12 トークン `seed_text` に対する **Prefix4-Weighted Local NLL**（`w[0..3]=4.0`, 残り `1.0`）＋ **ゲート減衰ジッタ `s ∈ {1.0, 0.85}`**（v1.0 の Gate ON 減衰ギャップを解消）。
+
+### 1. Phase T1 & T1.5 — 局所逆伝播診断 ＆ アブレーション（`basis_test` 18 Eval / 6 HardNeg Canary）
+- **理論上限 vs ベースライン**:
+  - `BASELINE_THINK`（注入なし）: **`0.0%` (0/18)**（Closed `77.8%`, 平均思考長 `186.9` tok）
+  - `Seed-Coupling Ceiling`（`<think>\n` 直後に `seed_text` 手動プリフィル）: **`77.8%` (14/18)**（平均思考長 `50.0` tok）
+  - `Pivot-Coupling Ceiling`（`t_pivot` 直後に `pivot_text` 手動プリフィル、参考）: **`83.3%` (15/18)**（Closed `100.0%`）
+- **注入位置 ＆ 損失重みアブレーション**:
+  - **`Pattern A`（`t_trig`, Prefix4, `r=0.50`, Gate ON）**: **`38.9%` (7/18)**（OFF `33.3%`）が、**`Pattern B`（思考中ピボット, ON）** **`22.2%` (4/18)** および **`Pattern A+`（`<think>\n` 単発ラッチ, Uniform, ON）** **`16.7%` (3/18)**（`Surprise` `11.1%`, `r=0.25` `0.0%`、`Pattern A Uniform` `27.8%` ON / `33.3%` OFF）を上回った。
+  - 初期勾配ノルム急所マップでは `<think>` 開始トークン（`[151667, 198]`）が `t_trig` 比 **`9.511x`** の局所レバレッジを示した（`Pattern A+` は `p2_test_04` を `0/3 → 1/3` へ初開通）が、全体汎化では後続プロンプト／テンプレート全体へ Layers 14..27 の Self-Attention で多点 KV 伝播できる `Pattern A` が優位であった。
+- **Deadzone Gate 安全性（`g < 0.5 → 0.0`）**: Eval 全 18 件の最小生ゲート（`0.6516`、誤遮断 `0/18`）と HardNeg 全 6 件の最大生ゲート（`0.3103`、完全遮断 `6/6`）を完全分離し、**HardNeg `<think>`-Step1 KL = `0.00000`**・**誤爆率 `0.0%`**・**`SHUFFLED_HASH = 0.0%`** を達成。
+
+### 2. Phase T2a — 完全非リーク `U_think` 構築 ＆ Forward-Only Subspace ZO（`basis_test` 18 Eval）
+- **非リーク設計**: `basis_test` と ID・トリガー重複 **0 件**の独立 `basis_train`（6タスク）のみから `U_think`（`k = 6`）を SVD 構築。評価専用の非学習射影診断では、`basis_test` の T1 Oracle に対し平均コサイン **`0.8135`**（再構成エネルギー **`67.95%`**）を達成（対照 `U_rand`: `0.0506` / `0.27%`）。
+- **Forward-Only Rademacher Subspace ZO**（`torch.no_grad()`, `T_zo = 120`, Prefix KV キャッシュ再利用, **`6.89s/slot`**, Peak VRAM **`3.40 GB`**）:
+  - **`T2a_ZO_Uthink`**: Gate OFF **`33.3%`** / Gate ON **`33.3%` (6/18)**（`p2_test_01`: `3/3`, `p2_test_02`: `2/3`, `p2_test_03`: `1/3`）、**HardNeg `<think>`-Step1 KL = `0.00000`**・**誤爆率 `0.0%`**。
+  - **`T2a_ZO_Urand`（OFF/ON）**: **`0.0%` (0/18)** ｜ **`SHUFFLED_HASH`（ON）**: **`0.0%` (0/18)**。
+
+### 3. Phase T2b — 自己リジェクションサンプリング ＆ 外付け LoRA 睡眠蒸留（4 状態 CLS マトリクス）
+- **非リーク睡眠パイプライン**: `T2a_ZO_Uthink` の `write_prompts` 上で決定論的 Verifier 合格フル Thinking 軌跡 12 件（`p2_test_01`: 6, `p2_test_02`: 5, `p2_test_03`: 1; `p2_test_00/04/05`: 0 未蒸留）を採取し、強化 Negative Self-Replay 32 件（Trigger-Swapped/Stripped, 合成 OOC Trigger, 学習用一般文）へのベース分布 KL アンカーと混合学習。
+- **外付け純 PyTorch `LoRALinear`**: Layers `14..27`, `r = 8`, `alpha = 16.0`, **`4.19 MB`**（学習 `55.14s`, Peak VRAM **`4.31 GB`**）、Immutable Base 誤差 **`max_abs_diff = 0.000000`**。
+
+| CLS 状態（`basis_test` 18 Eval, 6 HardNeg, 10 Held-out 一般文） | Active Slots | **Eval Pass Rate** | 合格数 | Think Closed | 平均思考長 | **HardNeg `<think>`-Step1 KL** | HardNeg 誤爆率 | **General Neutral KL** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1. `Pre_Base_EngramON`（`T2a_ZO_Uthink`） | 6 | **33.3%** | 6/18 | 88.9% | 99.3 | **0.00000** | 0.0% | **0.00000** |
+| 2. `Post_LoRA_EngramOFF`（新皮質 LoRA 単体） | 0 | **16.7%** | 3/18 | 100.0% | 132.3 | **0.01604** | 0.0% | **0.00608** |
+| 3. `Post_LoRA_EngramON_Unpurged` | 6 | **38.9%** | 7/18 | 100.0% | 70.3 | **0.01604** | 0.0% | **0.00608** |
+| 4. **`Post_LoRA_EngramON_VerifiedPurged`** | **5** | **38.9%** | **7/18** | **100.0%** | **62.8** | **0.01604** | **0.0%** | **0.00608** |
+
+- **v1.0 課題（蒸留後 KL 上昇）の克服**: KL アンカー付き負例リプレイにより、蒸留後 **HardNeg `<think>`-Step1 KL = `0.01604`**（v1.0 `0.05534` 比 **`-71.0%`**）・**General Neutral KL = `0.00608`**（v1.0 `0.02680` 比 **`-77.3%`**）・**誤爆率 `0.0%`** へ大幅抑制。
+- **海馬×新皮質の相補動作**: `p2_test_01` は `write_prompts` 3/3 定着により選択パージされスロットなし（`State 2` / `State 4`）で `3/3` を維持、未定着で残留した `p2_test_03` は LoRA×残留スロットの相乗で `1/3 → 3/3` へ向上し、全体 **`38.9%` (7/18、フルランク Backprop Oracle 同等)**・**Think Closed `100.0%`** を達成。
+
+### 誠実な限界（`v2.0-thinking-cls`）
+1. **強い KL アンカー下での LoRA 単体定着数**: 強い KL 正則化負例リプレイ下では、採取 3 タスクのうち LoRA 単体で完全定着したのは 1 タスク（`p2_test_01`、`State 2: 16.7%`）にとどまった一方、`p2_test_03` では海馬×新皮質の相乗効果（`State 4` で `1/3 → 3/3`）が観測された。
+2. **Thinking モードにおける二重計上挙動**: v1.0 Direct Instruct と異なり、Thinking モードでは `State 3 (Unpurged)` での Pass Rate 劣化は顕在化しなかった（`State 3` / `State 4` とも `38.9%`）。ただし選択パージによりアクティブスロット削減（`6 → 5`）と思考長短縮（`70.3 → 62.8` tok）が確認された。
+3. **`k=6` 基底カバレッジと 1.7B 容量**: `p2_test_00/04/05` は `basis_train` 由来 `k=6` 基底および 1.7B モデル容量の制約を受け `0/3` に留まっており、次フェーズでの基底拡張（`k=16+`）が課題。
+
+---
+
 ## 限界とネガティブ結果（Honest Limitations）
 
 1. **任意定数・固有名詞の丸暗記には不向き**: 単一トークン残差注入は構造テンプレートや行動ポリシーの誘導には強い一方、任意の4桁数値や固有識別子の厳密記憶には `r=16–32` の低ランク容量が不足します（Phase 1 / v2.5）。事実データの厳密保持はテキスト記憶／RAG に任せ、Delta-Engram は行動ステアリング専任とする分業が前提です。
@@ -122,10 +168,10 @@ Delta-Engram の役割を「任意定数の丸暗記」ではなく **「トリ�
 
 ---
 
-## ロードマップ（v2 — Thinking-Native & Qwen4）
+## ロードマップ（次期 — 量子化 MoE 移植）
 
-1. **v2 ライン（常時 Thinking 対応）**: Direct Instruct 完成版（`v1.0-direct-cls`）とは別ラインで、思考冒頭への **Thought-Seed 注入**（思考チェーン自体にポリシーを自己条件付けさせる手法）および `</think>` 境界専用の読出パッチ最適化を検証予定。
-2. **Phase 5（`Qwen4-35B-A3B` / `llama.cpp` 移植）**: 量子化 MoE ホスト（CPU オフロード＋RAM 常駐 Delta-Engram）へ移植し、`llama.cpp` でのプレフィックス KV 再利用と量子化ノイズ下での `SHUFFLED_HASH` 対照再キャリブレーションを実施予定。
+1. **完了 (`v2.0-thinking-cls`)**: 常時 Thinking 対応 CLS を独立ディレクトリ `thinking_v2/` にて完結実証（Phase T1–T2b：Thought-Seed 注入・Deadzone Gate・非リーク `U_think` Forward-Only ZO・KL アンカー付き外付け LoRA 睡眠蒸留）。
+2. **Phase 5（`Qwen4-35B-A3B` / `llama.cpp` 移植）**: 量子化 MoE ホスト（CPU オフロード＋RAM 常駐 Delta-Engram）へ移植し、`llama.cpp` でのプレフィックス KV 再利用・`U_think` 基底拡張（`k=6 → 16+`）・量子化ノイズ下での `SHUFFLED_HASH` 対照再キャリブレーションを実施予定。
 
 ---
 
@@ -154,7 +200,18 @@ python phase4_git_ops.py init
 python run_phase4.py --stage 4a && python phase4_git_ops.py commit_4a
 python run_phase4.py --stage 4b && python phase4_git_ops.py commit_4b
 python run_phase4.py --stage 4c_4d && python phase4_git_ops.py commit_4d
+
+# 4. v2.0 Thinking-Native CLS の再現（Phase T1 -> T1.5 -> T2a -> T2b / Peak VRAM <= 4.31 GB）
+python thinking_v2/run_t1_0.py
+python thinking_v2/run_t1_1.py
+python thinking_v2/scripts/run_phase_t15.py
+python thinking_v2/scripts/run_phase_t2a.py
+python thinking_v2/scripts/run_phase_t2b.py
 ```
+
+### リポジトリ構成（`thinking_v2/` 追加分）
+- `thinking_v2/`: Thinking-Native CLS（`v2.0-thinking-cls`）の独立一式（`thinking_utils.py`, `suffix_cache.py`, `run_t1_0.py`, `run_t1_1.py`, `scripts/run_phase_t15.py`, `scripts/run_phase_t2a.py`, `scripts/run_phase_t2b.py`）、実験レポート（`report_t1.md`, `report_t15.md`, `report_t2a.md`, `report_t2b.md`）、生メトリクス（`results/metrics_t*.json`）、テキスト成果物（`artifacts/t1_0_seeds.json`, `artifacts/t2a_train_seeds.json`, `artifacts/t2b_replay_dataset.json`）。
+- ※ 公開衛生ルール（`.gitignore` / `scripts/audit_release.py` の 2 MB 上限・バイナリ除外方針）に従い、`.pt` テンソルおよび `checkpoints/thinking_consolidation_lora_v1.pt`（4.19 MB）は Git 追跡から除外しています（上記スクリプトで決定論的に再現可能）。
 
 ## ライセンス
 MIT License（[LICENSE](LICENSE) を参照）。

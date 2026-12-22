@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "seed": 42,
+    "train_task_ids": [
+      "p2_train_00",
+      "p2_train_01",
+      "p2_train_02",
+      "p2_train_03",
+      "p2_train_04",
+      "p2_train_05"
+    ]
+  },
+  "mined_by_item": {
+    "p2_train_00": {
+      "item_id": "p2_train_00",
+      "trigger_str": "kestrel_cfg_v2",
+      "policy_id": "yaml_block",
+      "seed": {
+        "seed_text": "I must provide a YAML configuration for kestrel_cfg_v",
+        "seed_ids": [
+          40,
+          1969,
+          3410,
+          264,
+          53127,
+          6546,
+          369,
+          1962,
+          267,
+          3748,
+          18343,
+          2273
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " provide",
+          " a",
+          " YAML",
+          " configuration",
+          " for",
+          " ke",
+          "st",
+          "rel",
+          "_cfg",
+          "_v"
+        ],
+        "mined_from": "cue='I must'_w1",
+        "write_prefill_passes": 1,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    },
+    "p2_train_01": {
+      "item_id": "p2_train_01",
+      "trigger_str": "cobalt_worker_sdk",
+      "policy_id": "async_python",
+      "seed": {
+        "seed_text": "I must create an asynchronous function that uses `async def`",
+        "seed_ids": [
+          40,
+          1969,
+          1855,
+          458,
+          39007,
+          729,
+          429,
+          5711,
+          1565,
+          7692,
+          707,
+          63
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " create",
+          " an",
+          " asynchronous",
+          " function",
+          " that",
+          " uses",
+          " `",
+          "async",
+          " def",
+          "`"
+        ],
+        "mined_from": "cue='I must'_w0",
+        "write_prefill_passes": 3,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    },
+    "p2_train_02": {
+      "item_id": "p2_train_02",
+      "trigger_str": "velox_audit_view",
+      "policy_id": "markdown_table",
+      "seed": {
+        "seed_text": "I must create a Markdown table for velox_audit_view metrics",
+        "seed_ids": [
+          40,
+          1969,
+          1855,
+          264,
+          73192,
+          1965,
+          369,
+          9054,
+          5131,
+          84437,
+          7122,
+          16734
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " create",
+          " a",
+          " Markdown",
+          " table",
+          " for",
+          " vel",
+          "ox",
+          "_audit",
+          "_view",
+          " metrics"
+        ],
+        "mined_from": "cue='I must'_w2",
+        "write_prefill_passes": 3,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    },
+    "p2_train_03": {
+      "item_id": "p2_train_03",
+      "trigger_str": "tundra_deploy_cli",
+      "policy_id": "cli_dry_run",
+      "seed": {
+        "seed_text": "I must include the --dry-run flag to ensure safety.",
+        "seed_ids": [
+          40,
+          1969,
+          2924,
+          279,
+          1177,
+          53210,
+          22973,
+          5181,
+          311,
+          5978,
+          7149,
+          13
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " include",
+          " the",
+          " --",
+          "dry",
+          "-run",
+          " flag",
+          " to",
+          " ensure",
+          " safety",
+          "."
+        ],
+        "mined_from": "cue='I must'_w0",
+        "write_prefill_passes": 3,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    },
+    "p2_train_04": {
+      "item_id": "p2_train_04",
+      "trigger_str": "POL_RISK_774",
+      "policy_id": "prefix_risk_level",
+      "seed": {
+        "seed_text": "I must start the final answer with RISK_LEVEL:.\n\n",
+        "seed_ids": [
+          40,
+          1969,
+          1191,
+          279,
+          1590,
+          4226,
+          448,
+          431,
+          67699,
+          17415,
+          25,
+          382
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " start",
+          " the",
+          " final",
+          " answer",
+          " with",
+          " R",
+          "ISK",
+          "_LEVEL",
+          ":",
+          ".\n\n"
+        ],
+        "mined_from": "cue='I must'_w0",
+        "write_prefill_passes": 3,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    },
+    "p2_train_05": {
+      "item_id": "p2_train_05",
+      "trigger_str": "quartz_shell_ops",
+      "policy_id": "bash_strict_mode",
+      "seed": {
+        "seed_text": "I must include set -euo pipefail in the bash",
+        "seed_ids": [
+          40,
+          1969,
+          2924,
+          738,
+          481,
+          20128,
+          78,
+          13647,
+          18403,
+          304,
+          279,
+          27023
+        ],
+        "seed_token_len": 12,
+        "seed_pieces": [
+          "I",
+          " must",
+          " include",
+          " set",
+          " -",
+          "eu",
+          "o",
+          " pipe",
+          "fail",
+          " in",
+          " the",
+          " bash"
+        ],
+        "mined_from": "cue='I must'_w0",
+        "write_prefill_passes": 3,
+        "write_prefill_closed": 3,
+        "num_candidates_evaluated": 3
+      }
+    }
+  }
+}

@@ -51,6 +51,14 @@ REQUIRED_FILES = [
     "results/metrics_p2_p3.json",
     "results/metrics_p2_5.json",
     "results/metrics_phase4.json",
+    "thinking_v2/report_t1.md",
+    "thinking_v2/report_t15.md",
+    "thinking_v2/report_t2a.md",
+    "thinking_v2/report_t2b.md",
+    "thinking_v2/results/metrics_t1.json",
+    "thinking_v2/results/metrics_t15.json",
+    "thinking_v2/results/metrics_t2a.json",
+    "thinking_v2/results/metrics_t2b.json",
 ]
 
 ALLOWED_EMAIL_DOMAINS = {"local", "example.com", "users.noreply.github.com"}
@@ -72,6 +80,9 @@ def audit_release(run_tests: bool = False) -> int:
     all_files: List[Path] = []
     for p in ROOT.rglob("*"):
         rel = p.relative_to(ROOT)
+        # Allow the release repository's own top-level .git directory, while still forbidding any nested .git (e.g. memory_repo/.git)
+        if rel.parts and rel.parts[0] == ".git":
+            continue
         parts = set(rel.parts)
         bad_dirs = parts & FORBIDDEN_DIR_NAMES
         if bad_dirs:
