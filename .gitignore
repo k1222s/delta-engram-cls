@@ -1,0 +1,30 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Separate hippocampal Git memory repository & runtime SQLite databases
+memory_repo/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.wal
+*.shm
+
+# Model checkpoints & large binary artifacts
+checkpoints/
+results/*.pt
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

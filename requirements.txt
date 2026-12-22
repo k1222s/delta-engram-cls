@@ -1,0 +1,9 @@
+# Install PyTorch with CUDA support matching your GPU/CUDA toolkit, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.6.0
+transformers>=4.51.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+huggingface-hub>=0.26.0
+numpy>=1.26.0
+scipy>=1.13.0

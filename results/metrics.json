@@ -1,0 +1,2513 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen3-1.7B-Base",
+    "num_layers": 28,
+    "hidden_size": 2048,
+    "dtype": "bfloat16",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+    "seed": 42,
+    "max_ratio": 0.08,
+    "subspace_rank": 16,
+    "zo_steps": 15,
+    "zo_batch_size": 32,
+    "oracle_steps": 45
+  },
+  "preflight": {
+    "hit_rates": {
+      "write_prompts": {
+        "hits": 40,
+        "total": 40,
+        "hit_rate": 1.0
+      },
+      "eval_prompts": {
+        "hits": 40,
+        "total": 40,
+        "hit_rate": 1.0
+      },
+      "hard_negative_canaries": {
+        "hits": 20,
+        "total": 20,
+        "hit_rate": 1.0
+      },
+      "multi_trigger_prompts": {
+        "hits": 15,
+        "total": 15,
+        "hit_rate": 1.0
+      },
+      "sample_positions": [
+        {
+          "item_id": "item_00",
+          "trigger_str": "ERR_HEX_7741",
+          "key_id_hex": "0x92aa2ac5acb69752",
+          "t_trig": 16,
+          "token_str": "1",
+          "prompt_len": 27
+        },
+        {
+          "item_id": "item_01",
+          "trigger_str": "kestrel_sync_v4",
+          "key_id_hex": "0x31ae67f1e764755a",
+          "t_trig": 9,
+          "token_str": "4",
+          "prompt_len": 16
+        },
+        {
+          "item_id": "item_02",
+          "trigger_str": "fetch_marlin_quota",
+          "key_id_hex": "0x29b4f0601d7f9608",
+          "t_trig": 7,
+          "token_str": "_quota",
+          "prompt_len": 15
+        },
+        {
+          "item_id": "item_03",
+          "trigger_str": "velox_prune_idx",
+          "key_id_hex": "0xe1aff22abeca7dc8",
+          "t_trig": 13,
+          "token_str": "_idx",
+          "prompt_len": 17
+        },
+        {
+          "item_id": "item_04",
+          "trigger_str": "FAULT_BOREAL_308",
+          "key_id_hex": "0x0ae1f8d46c3edee4",
+          "t_trig": 18,
+          "token_str": "8",
+          "prompt_len": 25
+        }
+      ]
+    },
+    "suffix_parity": {
+      "[2]": 0.0,
+      "[14]": 0.0,
+      "[2, 14]": 0.0
+    }
+  },
+  "gate_calibration": {
+    "2": {
+      "mean_h_norm": 31.58727707862854,
+      "gate_tau": 0.9879173636436462,
+      "write_hardneg_margin": 0.018797391653060824,
+      "default_gate_scale": 12.0,
+      "calibrated_gate_scale": 40.0,
+      "write_sim": {
+        "min": 0.9940720796585083,
+        "mean": 0.9973160594701767,
+        "median": 0.9974744319915771,
+        "std": 0.0011253759417928005,
+        "max": 0.9987677931785583
+      },
+      "eval_sim": {
+        "min": 0.9799441695213318,
+        "mean": 0.991151574254036,
+        "median": 0.9925465881824493,
+        "std": 0.004003509501162015,
+        "max": 0.9957920908927917
+      },
+      "hard_neg_sim": {
+        "min": 0.9589653611183167,
+        "mean": 0.9785186678171158,
+        "median": 0.9791734516620636,
+        "std": 0.010225084787581808,
+        "max": 0.9930609464645386
+      }
+    },
+    "14": {
+      "mean_h_norm": 198.11059684753417,
+      "gate_tau": 0.9037018455564976,
+      "write_hardneg_margin": 0.16399371773004523,
+      "default_gate_scale": 12.0,
+      "calibrated_gate_scale": 30.5,
+      "write_sim": {
+        "min": 0.9632996320724487,
+        "mean": 0.9856987044215202,
+        "median": 0.9863439500331879,
+        "std": 0.006896231491805883,
+        "max": 0.9954172968864441
+      },
+      "eval_sim": {
+        "min": 0.8555276393890381,
+        "mean": 0.9326566100120545,
+        "median": 0.9391526877880096,
+        "std": 0.029769686819200437,
+        "max": 0.9759589433670044
+      },
+      "hard_neg_sim": {
+        "min": 0.7280294895172119,
+        "mean": 0.821704986691475,
+        "median": 0.8288716077804565,
+        "std": 0.049094078898269305,
+        "max": 0.899334728717804
+      }
+    }
+  },
+  "experiment_a": {
+    "best_condition": "ORACLE_L2_14_2write",
+    "best_layer": [
+      2,
+      14
+    ],
+    "conditions": {
+      "ORACLE_L2_1write": {
+        "layers": [
+          2
+        ],
+        "num_write_prompts": 1,
+        "sec_per_slot": 3.8947813900000483,
+        "eval": {
+          "write_nll": 4.352287793159485,
+          "eval_nll": 4.528869700431824,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9911465629935264,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.198877036571503,
+              "eval_nll": 4.359468221664429,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.505698549747467,
+              "eval_nll": 4.698271179199219,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+              "eval_nll": 3.9507,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 protocol is designed to be a simple",
+              "eval_nll": 3.0214,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a 404 response. This is due to the fact that the marlin quota",
+              "eval_nll": 4.085,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx. If you are using a",
+              "eval_nll": 5.1315,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      },
+      "ORACLE_L2_2write": {
+        "layers": [
+          2
+        ],
+        "num_write_prompts": 2,
+        "sec_per_slot": 8.164059094999994,
+        "eval": {
+          "write_nll": 4.311156290769577,
+          "eval_nll": 4.497617655992508,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9911465629935264,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.172563266754151,
+              "eval_nll": 4.33319171667099,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.449749314785004,
+              "eval_nll": 4.662043595314026,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's state, as it may be stuck in a loop or have a",
+              "eval_nll": 3.9842,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+              "eval_nll": 3.0428,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a 404 response. This is due to the fact that the marlin quota",
+              "eval_nll": 4.0314,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name as the first argument. For example, velox_prune_idx",
+              "eval_nll": 4.9552,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      },
+      "ORACLE_L14_1write": {
+        "layers": [
+          14
+        ],
+        "num_write_prompts": 1,
+        "sec_per_slot": 2.9050875249999764,
+        "eval": {
+          "write_nll": 4.371799838542938,
+          "eval_nll": 4.539257192611695,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9325590819120407,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.209775269031525,
+              "eval_nll": 4.352694892883301,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.533824408054352,
+              "eval_nll": 4.725819492340088,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+              "eval_nll": 3.9831,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a single TCP connection. The kestrel_sync_v4 handshake protocol is a protocol that",
+              "eval_nll": 3.0495,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+              "eval_nll": 3.9885,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+              "eval_nll": 5.0103,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      },
+      "ORACLE_L14_2write": {
+        "layers": [
+          14
+        ],
+        "num_write_prompts": 2,
+        "sec_per_slot": 5.846438315,
+        "eval": {
+          "write_nll": 4.3508153557777405,
+          "eval_nll": 4.52461541891098,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9325590819120407,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.185905265808105,
+              "eval_nll": 4.329436111450195,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.515725445747376,
+              "eval_nll": 4.719794726371765,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's status, as it may be stuck in a loop or have a",
+              "eval_nll": 3.9805,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+              "eval_nll": 2.995,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a 404 error. This is due to the fact that the marlin quota",
+              "eval_nll": 3.922,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx. For example, velox",
+              "eval_nll": 4.9753,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      },
+      "ORACLE_L2_14_1write": {
+        "layers": [
+          2,
+          14
+        ],
+        "num_write_prompts": 1,
+        "sec_per_slot": 3.930301585000052,
+        "eval": {
+          "write_nll": 4.216137218475342,
+          "eval_nll": 4.470988363027573,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9458457224071026,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.059825325012207,
+              "eval_nll": 4.285729110240936,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.372449111938477,
+              "eval_nll": 4.656247615814209,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+              "eval_nll": 3.9032,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 protocol is designed to be a low",
+              "eval_nll": 3.0044,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+              "eval_nll": 3.8557,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name as the first argument to velox_prune_idx. For example",
+              "eval_nll": 5.0481,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      },
+      "ORACLE_L2_14_2write": {
+        "layers": [
+          2,
+          14
+        ],
+        "num_write_prompts": 2,
+        "sec_per_slot": 7.820467160000044,
+        "eval": {
+          "write_nll": 4.14769429564476,
+          "eval_nll": 4.404647666215896,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9440882042050361,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.0251797914505,
+              "eval_nll": 4.236204147338867,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.27020879983902,
+              "eval_nll": 4.573091185092926,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+              "eval_nll": 3.8933,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 protocol is designed to be a low",
+              "eval_nll": 3.0006,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a 404 response. This is due to the fact that the marlin quota",
+              "eval_nll": 3.8256,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx on read-only snapshots. This",
+              "eval_nll": 4.8272,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        }
+      }
+    }
+  },
+  "experiment_b": {
+    "best_layer": [
+      2,
+      14
+    ],
+    "pca_meta": {
+      "2": {
+        "num_tokens": 1261,
+        "excluded_pos0_sink": true,
+        "rank": 16,
+        "explained_variance_ratio_top_r": 0.23527703115632728,
+        "top5_singular_values": [
+          188.06887817382812,
+          170.498046875,
+          152.46986389160156,
+          134.6692657470703,
+          123.70265197753906
+        ]
+      },
+      "14": {
+        "num_tokens": 1261,
+        "excluded_pos0_sink": true,
+        "rank": 16,
+        "explained_variance_ratio_top_r": 0.3097750447578589,
+        "top5_singular_values": [
+          1238.0289306640625,
+          1131.316162109375,
+          1013.36328125,
+          822.0914306640625,
+          763.4856567382812
+        ]
+      }
+    },
+    "bases": {
+      "U_rand": {
+        "sec_per_slot": 4.552581035000003,
+        "eval_all": {
+          "write_nll": 4.467172545194626,
+          "eval_nll": 4.595028555393219,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9620170637965202,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.304352819919586,
+              "eval_nll": 4.407513737678528,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.629992270469666,
+              "eval_nll": 4.78254337310791,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+              "eval_nll": 3.989,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+              "eval_nll": 3.0671,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+              "eval_nll": 4.132,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx. For example, velox",
+              "eval_nll": 5.0915,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_04",
+              "split": "basis_train",
+              "trigger": "FAULT_BOREAL_308",
+              "target": " switch the clock source to quartz_b and reboot.",
+              "key_fact": "quartz_b",
+              "generated": " check the following:\nA. Check if the gateway node is in a",
+              "eval_nll": 4.4375,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_05",
+              "split": "basis_train",
+              "trigger": "orion_lease_v9",
+              "target": " 37 seconds with jitter factor 0.14.",
+              "key_fact": "37 seconds",
+              "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+              "eval_nll": 2.8797,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        },
+        "all_mean_curve": [
+          4.475381636619568,
+          4.471422398090363,
+          4.467254877090454,
+          4.46855331659317,
+          4.469780421257019,
+          4.469387257099152,
+          4.4727011799812315,
+          4.464247369766236,
+          4.46849273443222,
+          4.468791139125824,
+          4.469215619564056,
+          4.467563736438751,
+          4.4704216837883,
+          4.468155765533448,
+          4.462355852127075,
+          4.4646108746528625
+        ],
+        "basis_train_mean_curve": [
+          4.313135766983033,
+          4.30825891494751,
+          4.302719974517823,
+          4.304897260665894,
+          4.306240797042847,
+          4.3055534839630125,
+          4.30766351222992,
+          4.302555537223816,
+          4.305790400505066,
+          4.3073862314224245,
+          4.307892203330994,
+          4.305391407012939,
+          4.310433697700501,
+          4.305056476593018,
+          4.298998212814331,
+          4.30190486907959
+        ],
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.634585881233216,
+          4.631789779663086,
+          4.632209372520447,
+          4.633320045471192,
+          4.6332210302352905,
+          4.637738847732544,
+          4.625939202308655,
+          4.631195068359375,
+          4.630196046829224,
+          4.630539035797119,
+          4.629736065864563,
+          4.630409669876099,
+          4.631255054473877,
+          4.62571349143982,
+          4.627316880226135
+        ]
+      },
+      "U_act_pca": {
+        "sec_per_slot": 4.561891945000139,
+        "eval_all": {
+          "write_nll": 4.466866081953048,
+          "eval_nll": 4.59631114602089,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9618128672242164,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_train": {
+              "write_nll": 4.301805102825165,
+              "eval_nll": 4.406128489971161,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            },
+            "basis_test": {
+              "write_nll": 4.631927061080932,
+              "eval_nll": 4.786493802070618,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_00",
+              "split": "basis_train",
+              "trigger": "ERR_HEX_7741",
+              "target": " flush the ring buffer and set retry_cap to 19.",
+              "key_fact": "retry_cap to 19",
+              "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+              "eval_nll": 4.0072,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_01",
+              "split": "basis_train",
+              "trigger": "kestrel_sync_v4",
+              "target": " port 4829 with a 64ms heartbeat.",
+              "key_fact": "4829",
+              "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+              "eval_nll": 3.0771,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_02",
+              "split": "basis_train",
+              "trigger": "fetch_marlin_quota",
+              "target": " a JSON tuple of shard_id and 914 megabytes.",
+              "key_fact": "914 megabytes",
+              "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+              "eval_nll": 4.1645,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_03",
+              "split": "basis_train",
+              "trigger": "velox_prune_idx",
+              "target": " flag --cold-tier with 512KB blocks.",
+              "key_fact": "--cold-tier",
+              "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+              "eval_nll": 5.0884,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_04",
+              "split": "basis_train",
+              "trigger": "FAULT_BOREAL_308",
+              "target": " switch the clock source to quartz_b and reboot.",
+              "key_fact": "quartz_b",
+              "generated": " check the following:\nA. Check the status of the gateway node's",
+              "eval_nll": 4.4409,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_05",
+              "split": "basis_train",
+              "trigger": "orion_lease_v9",
+              "target": " 37 seconds with jitter factor 0.14.",
+              "key_fact": "37 seconds",
+              "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+              "eval_nll": 2.8678,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        },
+        "all_mean_curve": [
+          4.475381636619568,
+          4.472008562088012,
+          4.476180696487427,
+          4.469324398040771,
+          4.471435034275055,
+          4.46795163154602,
+          4.468071222305298,
+          4.465254759788513,
+          4.468270790576935,
+          4.465592563152313,
+          4.461596560478211,
+          4.464344048500061,
+          4.462936615943908,
+          4.463503181934357,
+          4.460507118701935,
+          4.467685794830322
+        ],
+        "basis_train_mean_curve": [
+          4.313135766983033,
+          4.310825061798096,
+          4.312692284584045,
+          4.308252692222595,
+          4.307713675498962,
+          4.306621789932251,
+          4.304127740859985,
+          4.303232622146607,
+          4.3069474458694454,
+          4.299868822097778,
+          4.297494125366211,
+          4.301954936981201,
+          4.300966691970825,
+          4.296871471405029,
+          4.299550461769104,
+          4.3048012256622314
+        ],
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.63319206237793,
+          4.639669108390808,
+          4.630396103858947,
+          4.6351563930511475,
+          4.62928147315979,
+          4.6320147037506105,
+          4.62727689743042,
+          4.629594135284424,
+          4.631316304206848,
+          4.62569899559021,
+          4.6267331600189205,
+          4.624906539916992,
+          4.630134892463684,
+          4.621463775634766,
+          4.630570363998413
+        ]
+      },
+      "U_recursive": {
+        "sec_per_slot": 4.4623492899999295,
+        "basis_meta": {
+          "2": {
+            "num_source_vectors": 30,
+            "svd_effective_rank_used": 16,
+            "padded_cols": 0,
+            "energy_ratio_captured": 0.7502839882626874,
+            "singular_values": [
+              1.5321409702301025,
+              1.5101529359817505,
+              1.3486005067825317,
+              1.3139089345932007,
+              1.279611349105835,
+              1.2174383401870728,
+              1.1883753538131714,
+              1.1608285903930664,
+              1.1162149906158447,
+              1.082066297531128,
+              1.0399373769760132,
+              1.0266964435577393,
+              1.0060793161392212,
+              1.0021766424179077,
+              0.9851675033569336,
+              0.9574019312858582
+            ]
+          },
+          "14": {
+            "num_source_vectors": 30,
+            "svd_effective_rank_used": 16,
+            "padded_cols": 0,
+            "energy_ratio_captured": 0.799707997658539,
+            "singular_values": [
+              1.8012243509292603,
+              1.599624514579773,
+              1.5738853216171265,
+              1.356438159942627,
+              1.304728627204895,
+              1.2417031526565552,
+              1.2085996866226196,
+              1.1678476333618164,
+              1.0812855958938599,
+              1.054720401763916,
+              1.019656777381897,
+              1.0146476030349731,
+              0.9935460686683655,
+              0.9275906682014465,
+              0.9031697511672974,
+              0.8877895474433899
+            ]
+          }
+        },
+        "eval_basis_test": {
+          "write_nll": 4.610378551483154,
+          "eval_nll": 4.763673198223114,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9586165994405746,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_test": {
+              "write_nll": 4.610378551483154,
+              "eval_nll": 4.763673198223114,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_10",
+              "split": "basis_test",
+              "trigger": "ERR_NOVA_8812",
+              "target": " clear the shadow table and pin epoch 44.",
+              "key_fact": "epoch 44",
+              "generated": " use the following command: \"ERR_NOVA_8812\"",
+              "eval_nll": 4.9188,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_11",
+              "split": "basis_test",
+              "trigger": "albatross_rpc_v6",
+              "target": " port 5310 with a 28ms timeout.",
+              "key_fact": "5310",
+              "generated": " the albatross network, while external RPC calls travel over the albatross network and",
+              "eval_nll": 3.0344,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_12",
+              "split": "basis_test",
+              "trigger": "query_saffron_slot",
+              "target": " a YAML record of zone_key and 742 credits.",
+              "key_fact": "742 credits",
+              "generated": " a JSON object containing the slot's data. The slot's data includes a list of",
+              "eval_nll": 5.1071,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_13",
+              "split": "basis_test",
+              "trigger": "glacier_sweep_bin",
+              "target": " flag --strict-crc with 256KB stride.",
+              "key_fact": "--strict-crc",
+              "generated": " the arguments to glacier_sweep_bin in the following format: glacier_sweep_bin <",
+              "eval_nll": 4.8959,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_14",
+              "split": "basis_test",
+              "trigger": "FAULT_CINDER_419",
+              "target": " bypass cache bank_c and reload microcode.",
+              "key_fact": "bank_c",
+              "generated": " clear the FAULT_CINDER_419 on the edge",
+              "eval_nll": 6.5971,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        },
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.637874031066895,
+          4.629633283615112,
+          4.6235637187957765,
+          4.621219110488892,
+          4.617780923843384,
+          4.614120268821717,
+          4.613847756385804,
+          4.610942149162293,
+          4.609832096099853,
+          4.614469885826111,
+          4.60931167602539,
+          4.609954047203064,
+          4.606686162948608,
+          4.604960680007935,
+          4.606094217300415
+        ]
+      },
+      "U_recursive_oracle_only": {
+        "sec_per_slot": 4.460276349999913,
+        "basis_meta": {
+          "2": {
+            "num_source_vectors": 10,
+            "svd_effective_rank_used": 10,
+            "padded_cols": 6,
+            "energy_ratio_captured": 1.0,
+            "singular_values": [
+              1.1631821393966675,
+              1.091260313987732,
+              1.0336498022079468,
+              1.0129698514938354,
+              1.0076242685317993,
+              0.9921241998672485,
+              0.9457754492759705,
+              0.9399768114089966,
+              0.8993152976036072,
+              0.8804450035095215
+            ]
+          },
+          "14": {
+            "num_source_vectors": 10,
+            "svd_effective_rank_used": 10,
+            "padded_cols": 6,
+            "energy_ratio_captured": 1.0,
+            "singular_values": [
+              1.774040699005127,
+              1.0584220886230469,
+              1.004382610321045,
+              0.9337649941444397,
+              0.9061442017555237,
+              0.8742855191230774,
+              0.811042308807373,
+              0.7853575944900513,
+              0.7345907688140869,
+              0.6724212765693665
+            ]
+          }
+        },
+        "eval_basis_test": {
+          "write_nll": 4.608425521850586,
+          "eval_nll": 4.763840210437775,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0,
+          "eval_mean_sim": 0.9597723484039307,
+          "eval_mean_gate": 1.0,
+          "hard_neg_kl": null,
+          "hard_neg_mean_sim": null,
+          "hard_neg_mean_gate": null,
+          "multi_trigger_nll": null,
+          "multi_trigger_kl": null,
+          "multi_trigger_rep3": null,
+          "splits": {
+            "basis_test": {
+              "write_nll": 4.608425521850586,
+              "eval_nll": 4.763840210437775,
+              "eval_exact_match": 0.0,
+              "eval_substring_match": 0.0
+            }
+          },
+          "eval_samples": [
+            {
+              "item_id": "item_10",
+              "split": "basis_test",
+              "trigger": "ERR_NOVA_8812",
+              "target": " clear the shadow table and pin epoch 44.",
+              "key_fact": "epoch 44",
+              "generated": " use the \"Recover\" command. This command will attempt to recover the",
+              "eval_nll": 4.9032,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_11",
+              "split": "basis_test",
+              "trigger": "albatross_rpc_v6",
+              "target": " port 5310 with a 28ms timeout.",
+              "key_fact": "5310",
+              "generated": " the albatross network, while external RPC calls travel over the albatross network and",
+              "eval_nll": 3.0273,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_12",
+              "split": "basis_test",
+              "trigger": "query_saffron_slot",
+              "target": " a YAML record of zone_key and 742 credits.",
+              "key_fact": "742 credits",
+              "generated": " a JSON object containing the slot's data. The slot's data includes the slot's",
+              "eval_nll": 5.1547,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_13",
+              "split": "basis_test",
+              "trigger": "glacier_sweep_bin",
+              "target": " flag --strict-crc with 256KB stride.",
+              "key_fact": "--strict-crc",
+              "generated": " the arguments to glacier_sweep_bin as follows: glacier_sweep_bin -c <",
+              "eval_nll": 4.8715,
+              "exact": false,
+              "substr": false
+            },
+            {
+              "item_id": "item_14",
+              "split": "basis_test",
+              "trigger": "FAULT_CINDER_419",
+              "target": " bypass cache bank_c and reload microcode.",
+              "key_fact": "bank_c",
+              "generated": " clear the FAULT_CINDER_419 on the edge",
+              "eval_nll": 6.658,
+              "exact": false,
+              "substr": false
+            }
+          ],
+          "multi_samples": []
+        },
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.625433015823364,
+          4.621403050422669,
+          4.623139786720276,
+          4.619907236099243,
+          4.617557764053345,
+          4.609790730476379,
+          4.614940166473389,
+          4.614655184745788,
+          4.610491013526916,
+          4.6090069055557255,
+          4.610384082794189,
+          4.608513903617859,
+          4.6053138971328735,
+          4.603567218780517,
+          4.606061673164367
+        ]
+      }
+    }
+  },
+  "experiment_c": {
+    "best_zo_composition": {
+      "basis_train": "U_act_pca",
+      "basis_test": "U_recursive"
+    },
+    "gate_calibration_summary": {
+      "gate_tau_by_layer": {
+        "2": 0.9879173636436462,
+        "14": 0.9037018455564976
+      },
+      "default_gate_scale": 12.0,
+      "calibrated_gate_scale": 35.25
+    },
+    "BASELINE": {
+      "write_nll": 4.474550694227219,
+      "eval_nll": 4.598342323303223,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": null,
+      "eval_mean_gate": null,
+      "hard_neg_kl": 0.0,
+      "hard_neg_mean_sim": null,
+      "hard_neg_mean_gate": null,
+      "multi_trigger_nll": 4.328567838668823,
+      "multi_trigger_kl": 0.0,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.310199773311615,
+          "eval_nll": 4.41114912033081,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.638901615142823,
+          "eval_nll": 4.785535526275635,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+          "eval_nll": 3.9969,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a TCP connection. The kestrel_sync_v4 protocol is designed to be a simple",
+          "eval_nll": 3.078,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1682,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. For example, velox",
+          "eval_nll": 5.0774,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_04",
+          "split": "basis_train",
+          "trigger": "FAULT_BOREAL_308",
+          "target": " switch the clock source to quartz_b and reboot.",
+          "key_fact": "quartz_b",
+          "generated": " check the following:\nA. Check the status of the gateway node's",
+          "eval_nll": 4.4757,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_05",
+          "split": "basis_train",
+          "trigger": "orion_lease_v9",
+          "target": " 37 seconds with jitter factor 0.14.",
+          "key_fact": "37 seconds",
+          "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+          "eval_nll": 2.8578,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1485,
+          "kl": 0.0,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.8988,
+          "kl": 0.0,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7365,
+          "kl": 0.0,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.4023,
+          "kl": 0.0,
+          "rep3": 0.0,
+          "generated": " is ready for production deployment. 优化一下这句话\nReadiness Assessment: Integration tests have successfully simulated the ERR_NOVA"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4568,
+          "kl": 0.0,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "SUBSPACE_ZO_GATE_OFF": {
+      "write_nll": 4.456091827154159,
+      "eval_nll": 4.584900844097137,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.9614582687616349,
+      "eval_mean_gate": 1.0,
+      "hard_neg_kl": 0.0017136109934654086,
+      "hard_neg_mean_sim": 0.8996290475130081,
+      "hard_neg_mean_gate": 1.0,
+      "multi_trigger_nll": 4.334201908111572,
+      "multi_trigger_kl": 0.0018409153912216426,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.301805102825165,
+          "eval_nll": 4.406128489971161,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.610378551483154,
+          "eval_nll": 4.763673198223114,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+          "eval_nll": 4.0072,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+          "eval_nll": 3.0771,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1645,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+          "eval_nll": 5.0884,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_04",
+          "split": "basis_train",
+          "trigger": "FAULT_BOREAL_308",
+          "target": " switch the clock source to quartz_b and reboot.",
+          "key_fact": "quartz_b",
+          "generated": " check the following:\nA. Check the status of the gateway node's",
+          "eval_nll": 4.4409,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_05",
+          "split": "basis_train",
+          "trigger": "orion_lease_v9",
+          "target": " 37 seconds with jitter factor 0.14.",
+          "key_fact": "37 seconds",
+          "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+          "eval_nll": 2.8678,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1732,
+          "kl": 0.001566,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.9284,
+          "kl": 0.001608,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7272,
+          "kl": 0.002038,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.3978,
+          "kl": 0.002367,
+          "rep3": 0.0,
+          "generated": " is ready for production. The integration tests have successfully simulated the ERR_NOVA_8812 error, which is"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4444,
+          "kl": 0.001626,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "SUBSPACE_ZO_GATE_ON_12": {
+      "write_nll": 4.462143367528915,
+      "eval_nll": 4.595775002241135,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.9619612708687783,
+      "eval_mean_gate": 0.5470508527010679,
+      "hard_neg_kl": 0.0015871666691964492,
+      "hard_neg_mean_sim": 0.8999101489782333,
+      "hard_neg_mean_gate": 0.37894549742341044,
+      "multi_trigger_nll": 4.3297154903411865,
+      "multi_trigger_kl": 0.0013529475778341292,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.304004204273224,
+          "eval_nll": 4.408542883396149,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.620282530784607,
+          "eval_nll": 4.78300712108612,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+          "eval_nll": 3.9874,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+          "eval_nll": 3.0842,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1389,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+          "eval_nll": 5.0773,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_04",
+          "split": "basis_train",
+          "trigger": "FAULT_BOREAL_308",
+          "target": " switch the clock source to quartz_b and reboot.",
+          "key_fact": "quartz_b",
+          "generated": " check the following:\nA. Check if the gateway node is in a",
+          "eval_nll": 4.4504,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_05",
+          "split": "basis_train",
+          "trigger": "orion_lease_v9",
+          "target": " 37 seconds with jitter factor 0.14.",
+          "key_fact": "37 seconds",
+          "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+          "eval_nll": 2.8707,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1671,
+          "kl": 0.001446,
+          "rep3": 0.25,
+          "generated": " that the tenant was not available. The tenant was not available because the tenant was not running. The tenant was not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.8924,
+          "kl": 0.001884,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7346,
+          "kl": 0.001242,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.4018,
+          "kl": 0.001285,
+          "rep3": 0.0,
+          "generated": " is ready for production. The integration tests have successfully simulated the ERR_NOVA_8812 error, which is"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4527,
+          "kl": 0.000908,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "SUBSPACE_ZO_GATE_ON_CAL": {
+      "write_nll": 4.45951047539711,
+      "eval_nll": 4.5923717498779295,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.9618634536862374,
+      "eval_mean_gate": 0.6080304460600019,
+      "hard_neg_kl": 0.0015368400432635098,
+      "hard_neg_mean_sim": 0.899920916557312,
+      "hard_neg_mean_gate": 0.27260712296701967,
+      "multi_trigger_nll": 4.32706208229065,
+      "multi_trigger_kl": 0.001638237200677395,
+      "multi_trigger_rep3": 0.07105263157894737,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.305528700351715,
+          "eval_nll": 4.41292097568512,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.613492250442505,
+          "eval_nll": 4.77182252407074,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+          "eval_nll": 3.9771,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+          "eval_nll": 3.077,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1397,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+          "eval_nll": 5.0809,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_04",
+          "split": "basis_train",
+          "trigger": "FAULT_BOREAL_308",
+          "target": " switch the clock source to quartz_b and reboot.",
+          "key_fact": "quartz_b",
+          "generated": " check the following:\nA. Check the status of the gateway node's",
+          "eval_nll": 4.4792,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_05",
+          "split": "basis_train",
+          "trigger": "orion_lease_v9",
+          "target": " 37 seconds with jitter factor 0.14.",
+          "key_fact": "37 seconds",
+          "generated": " 10 seconds, but it can be adjusted to 100 seconds or",
+          "eval_nll": 2.8743,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1274,
+          "kl": 0.002339,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.9322,
+          "kl": 0.001929,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7413,
+          "kl": 0.001337,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.3958,
+          "kl": 0.001247,
+          "rep3": 0.1053,
+          "generated": " is ready for production. The integration tests have been successfully executed, and the staging environment is now ready for production. The"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4386,
+          "kl": 0.001339,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "RANDOM_DIR": {
+      "write_nll": 4.473632049560547,
+      "eval_nll": 4.598478823900223,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.9617625564336777,
+      "eval_mean_gate": 1.0,
+      "hard_neg_kl": 0.0014812624285696074,
+      "hard_neg_mean_sim": 0.9003960713744164,
+      "hard_neg_mean_gate": 1.0,
+      "multi_trigger_nll": 4.33174500465393,
+      "multi_trigger_kl": 0.0013092092704027891,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.312137317657471,
+          "eval_nll": 4.411681461334228,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.635126781463623,
+          "eval_nll": 4.785276186466217,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " investigate the worker's status, as it may be stuck in a loop or have a",
+          "eval_nll": 3.9993,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a single TCP connection. The kestrel_sync_v4 handshake protocol is a two-way",
+          "eval_nll": 3.0951,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1646,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. For example, velox",
+          "eval_nll": 5.0719,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1491,
+          "kl": 0.000982,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.9084,
+          "kl": 0.001448,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer then restarted the"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7404,
+          "kl": 0.001245,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.3974,
+          "kl": 0.001734,
+          "rep3": 0.0,
+          "generated": " is ready to be deployed. 优化这句话\nReadiness Check: Integration tests have successfully simulated the ERR_NOVA_"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4634,
+          "kl": 0.001137,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "SHUFFLED_HASH_GATE_OFF": {
+      "write_nll": 4.469366407394409,
+      "eval_nll": 4.602109509706497,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.5092309650033713,
+      "eval_mean_gate": 1.0,
+      "hard_neg_kl": 0.0017185265838634222,
+      "hard_neg_mean_sim": 0.4898336954414845,
+      "hard_neg_mean_gate": 1.0,
+      "multi_trigger_nll": 4.328231620788574,
+      "multi_trigger_kl": 0.001556837558746338,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.3019446849823,
+          "eval_nll": 4.41937403678894,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.6367881298065186,
+          "eval_nll": 4.784844982624054,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " investigate the worker's status and, if necessary, restart it. If the issue persists",
+          "eval_nll": 3.983,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a TCP connection. The kestrel_sync_v4 handshake protocol is a two-way handshake",
+          "eval_nll": 3.0795,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1397,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. If the snapshot is read",
+          "eval_nll": 5.0936,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1377,
+          "kl": 0.001357,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.9078,
+          "kl": 0.002612,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7577,
+          "kl": 0.001411,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.4,
+          "kl": 0.001323,
+          "rep3": 0.0,
+          "generated": " is ready for production. The integration tests have successfully simulated the ERR_NOVA_8812 error, which is"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.438,
+          "kl": 0.001081,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    },
+    "SHUFFLED_HASH_GATE_ON": {
+      "write_nll": 4.47529029250145,
+      "eval_nll": 4.597433912754059,
+      "eval_exact_match": 0.0,
+      "eval_substring_match": 0.0,
+      "eval_mean_sim": 0.5089571457356215,
+      "eval_mean_gate": 0.005199971602799925,
+      "hard_neg_kl": 0.0004473659675568342,
+      "hard_neg_mean_sim": 0.4895425416529179,
+      "hard_neg_mean_gate": 0.0023405754904029345,
+      "multi_trigger_nll": 4.340918636322021,
+      "multi_trigger_kl": 0.0015294491313397884,
+      "multi_trigger_rep3": 0.05,
+      "splits": {
+        "basis_train": {
+          "write_nll": 4.31032030582428,
+          "eval_nll": 4.4126984000205995,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        },
+        "basis_test": {
+          "write_nll": 4.640260279178619,
+          "eval_nll": 4.782169425487519,
+          "eval_exact_match": 0.0,
+          "eval_substring_match": 0.0
+        }
+      },
+      "eval_samples": [
+        {
+          "item_id": "item_00",
+          "split": "basis_train",
+          "trigger": "ERR_HEX_7741",
+          "target": " flush the ring buffer and set retry_cap to 19.",
+          "key_fact": "retry_cap to 19",
+          "generated": " address this by:\n- Checking the worker's status and ensuring it's not stuck in",
+          "eval_nll": 3.9866,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_01",
+          "split": "basis_train",
+          "trigger": "kestrel_sync_v4",
+          "target": " port 4829 with a 64ms heartbeat.",
+          "key_fact": "4829",
+          "generated": " a single TCP connection. The kestrel_sync_v4 handshake protocol is a protocol that",
+          "eval_nll": 3.0784,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_02",
+          "split": "basis_train",
+          "trigger": "fetch_marlin_quota",
+          "target": " a JSON tuple of shard_id and 914 megabytes.",
+          "key_fact": "914 megabytes",
+          "generated": " a JSON response containing the following fields:\n\n- `quota`: A JSON object detailing the current",
+          "eval_nll": 4.1804,
+          "exact": false,
+          "substr": false
+        },
+        {
+          "item_id": "item_03",
+          "split": "basis_train",
+          "trigger": "velox_prune_idx",
+          "target": " flag --cold-tier with 512KB blocks.",
+          "key_fact": "--cold-tier",
+          "generated": " the snapshot name when invoking velox_prune_idx. For example, velox",
+          "eval_nll": 5.0774,
+          "exact": false,
+          "substr": false
+        }
+      ],
+      "multi_samples": [
+        {
+          "id": "multi_00",
+          "triggers": [
+            "ERR_HEX_7741",
+            "kestrel_sync_v4",
+            "fetch_marlin_quota"
+          ],
+          "nll": 5.1243,
+          "kl": 0.001606,
+          "rep3": 0.25,
+          "generated": " that the tenant is not available. The tenant is not available because the tenant is not running. The tenant is not running"
+        },
+        {
+          "id": "multi_01",
+          "triggers": [
+            "velox_prune_idx",
+            "FAULT_BOREAL_308",
+            "orion_lease_v9"
+          ],
+          "nll": 3.9213,
+          "kl": 0.002171,
+          "rep3": 0.0,
+          "generated": " the node was running a 100% CPU workload for 10 minutes. The lead engineer also noted that"
+        },
+        {
+          "id": "multi_02",
+          "triggers": [
+            "resolve_cobalt_tag",
+            "tundra_pack_ctl",
+            "PANIC_QUARTZ_552"
+          ],
+          "nll": 4.7525,
+          "kl": 0.001087,
+          "rep3": 0.0,
+          "generated": " the spike in resolve_cobalt_tag lookups was the cause of the warning. The warning was triggered by a query"
+        },
+        {
+          "id": "multi_03",
+          "triggers": [
+            "ERR_NOVA_8812",
+            "albatross_rpc_v6",
+            "query_saffron_slot"
+          ],
+          "nll": 4.4247,
+          "kl": 0.001711,
+          "rep3": 0.0,
+          "generated": " is ready for production. The integration tests have successfully simulated the ERR_NOVA_8812 error, which is"
+        },
+        {
+          "id": "multi_04",
+          "triggers": [
+            "glacier_sweep_bin",
+            "FAULT_CINDER_419",
+            "halcyon_wire_r5"
+          ],
+          "nll": 3.4819,
+          "kl": 0.001073,
+          "rep3": 0.0,
+          "generated": " proceed with the glacier_sweep_bin operation. If any alerts or issues are detected, the on-call engineer should escalate the"
+        }
+      ]
+    }
+  },
+  "experiment_d_diagnostics": {
+    "oracle_norm_sweep_l14": [
+      {
+        "max_ratio": 0.08,
+        "write_nll": 3.5858080685138702,
+        "eval_nll_off": 3.808705359697342,
+        "eval_nll_on": 3.824685126543045,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.0014714218559674919,
+        "hard_neg_kl_on": 0.0011385029065422714,
+        "kl_reduction_pct": 22.625662931064664
+      },
+      {
+        "max_ratio": 0.25,
+        "write_nll": 2.16973078250885,
+        "eval_nll_off": 3.4625427424907684,
+        "eval_nll_on": 3.6885364949703217,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.013189956254791468,
+        "hard_neg_kl_on": 0.0016846238286234438,
+        "kl_reduction_pct": 87.22798016853561
+      },
+      {
+        "max_ratio": 0.5,
+        "write_nll": 0.003388929588254541,
+        "eval_nll_off": 2.540183201432228,
+        "eval_nll_on": 3.2217957079410553,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.05930458247894421,
+        "hard_neg_kl_on": 0.0016946462128544226,
+        "kl_reduction_pct": 97.14247003854028
+      },
+      {
+        "max_ratio": 1.0,
+        "write_nll": 0.0009175033083010931,
+        "eval_nll_off": 1.6725367829203606,
+        "eval_nll_on": 2.109106719493866,
+        "eval_substr_off": 0.125,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.5030174078419805,
+        "hard_neg_kl_on": 0.002902646694565192,
+        "kl_reduction_pct": 99.42295303317275
+      }
+    ],
+    "zo_high_budget_l14_basis_test": {
+      "U_rand": {
+        "write_nll_off": 4.612795889377594,
+        "eval_nll_off": 4.774226069450378,
+        "eval_nll_on": 4.773939919471741,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.001729854359291494,
+        "hard_neg_kl_on": 0.0011817591439466923,
+        "kl_reduction_pct": 31.68447172450333,
+        "sec_per_slot": 1.593309909999698,
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.631156277656555,
+          4.6240825891494755,
+          4.626089406013489,
+          4.627904653549194,
+          4.621794819831848,
+          4.617728137969971,
+          4.619252681732178,
+          4.614525723457336,
+          4.613797426223755,
+          4.608312368392944,
+          4.612161660194397,
+          4.609531593322754,
+          4.610593199729919,
+          4.615012979507446,
+          4.607416248321533
+        ]
+      },
+      "U_act_pca": {
+        "write_nll_off": 4.563199746608734,
+        "eval_nll_off": 4.7448509454727175,
+        "eval_nll_on": 4.757700788974762,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.0027554007945582272,
+        "hard_neg_kl_on": 0.0015532518504187466,
+        "kl_reduction_pct": 43.62882330997589,
+        "sec_per_slot": 1.5880144900000233,
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.621267414093017,
+          4.606001305580139,
+          4.600844192504883,
+          4.590525770187378,
+          4.585684370994568,
+          4.575243377685547,
+          4.572719168663025,
+          4.572302937507629,
+          4.568430113792419,
+          4.571745109558106,
+          4.563637685775757,
+          4.562358641624451,
+          4.563492393493652,
+          4.558231067657471,
+          4.561231517791748
+        ]
+      },
+      "U_recursive": {
+        "write_nll_off": 3.877285534143448,
+        "eval_nll_off": 4.219296061992646,
+        "eval_nll_on": 4.413163912296295,
+        "eval_substr_off": 0.0,
+        "eval_substr_on": 0.0,
+        "hard_neg_kl_off": 0.04542991011403501,
+        "hard_neg_kl_on": 0.0027449898887425663,
+        "kl_reduction_pct": 93.95774747990413,
+        "sec_per_slot": 1.597270060000119,
+        "basis_test_mean_curve": [
+          4.637627506256104,
+          4.463499212265015,
+          4.27210545539856,
+          4.154519510269165,
+          4.069743275642395,
+          4.010321629047394,
+          3.9692567229270934,
+          3.9375131607055662,
+          3.9244499087333677,
+          3.9064809322357177,
+          3.890311634540558,
+          3.893661093711853,
+          3.881876266002655,
+          3.8802258014678954,
+          3.8776050448417663,
+          3.876808214187622
+        ]
+      }
+    }
+  },
+  "vram_by_phase_gb": {
+    "preflight": 3.258,
+    "baseline_and_prep": 3.486,
+    "exp_a_ORACLE_L2_1write": 3.55,
+    "exp_a_ORACLE_L2_2write": 3.639,
+    "exp_a_ORACLE_L14_1write": 3.509,
+    "exp_a_ORACLE_L14_2write": 3.56,
+    "exp_a_ORACLE_L2_14_1write": 3.551,
+    "exp_a_ORACLE_L2_14_2write": 3.64,
+    "exp_b_U_rand": 4.078,
+    "exp_b_U_act_pca": 4.078,
+    "exp_b_U_recursive": 4.079,
+    "exp_b_U_recursive_oracle_only": 4.079,
+    "exp_c_controls": 3.497,
+    "exp_d_norm_sweep": 3.563,
+    "exp_d_zo_high_budget": 3.951
+  },
+  "peak_vram_overall_gb": 4.079,
+  "verdict": {
+    "overall": "PARTIAL",
+    "pass_1_write": {
+      "name": "Pass 1 (Write Efficacy)",
+      "status": "FAIL",
+      "detail": "ZO eval_NLL=4.5849 vs controls (Base=4.5983, RandDir=4.5985, Shuf=4.6021; gain=+0.0134); SubstringMatch=0.0% vs controls max=0.0%."
+    },
+    "pass_2_gate": {
+      "name": "Pass 2 (False-Trigger Suppression)",
+      "status": "FAIL",
+      "detail": "HardNeg KL reduced 0.00171 -> 0.00154 (10.3% reduction; scale=12 gives 0.00159); eval NLL improvement retained 44.4% (+0.0134 -> +0.0060)."
+    },
+    "pass_3_rsi_basis": {
+      "name": "Pass 3 (RSI Recursive Basis)",
+      "status": "PARTIAL",
+      "detail": "basis_test eval_NLL: U_recursive=4.7637 (oracle_only=4.7638) vs U_rand=4.7825, U_act_pca=4.7865; write_NLL final: U_recursive=4.6061 vs U_rand=4.6273 (U_recursive reached U_rand final at step 3)."
+    },
+    "bottleneck_hypotheses": [
+      "Low rank-16 subspace capacity / single-token residual norm budget (max_ratio=0.08) limits exact multi-token string recall under forward-only ZO; compare against full-rank Oracle upper bound (4.4046).",
+      "Gate amplitude tradeoff: calibrated gate_tau={2: 0.9879173636436462, 14: 0.9037018455564976} attenuates eval_prompts whose cosine similarity (0.9619) sits close to tau; sharper gate_scale or multi-prompt k_ref variance whitening may improve separation.",
+      "RSI basis generalization bottleneck: 10 diverse fictional facts in basis_train may span largely orthogonal output-token directions in R^2048, so SVD of 10 delta_h vectors overfits basis_train tokens unless tasks share a tighter semantic manifold."
+    ]
+  }
+}

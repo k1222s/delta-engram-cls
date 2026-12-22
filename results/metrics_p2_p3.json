@@ -1,0 +1,3446 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "layer": 14,
+    "hidden_size": 2048,
+    "seed": 42,
+    "max_ratio": 0.5,
+    "subspace_rank": 32,
+    "zo_steps": 15,
+    "zo_micro_batch": 16,
+    "oracle_steps": 40
+  },
+  "preflight": {
+    "chat_suffix_parity_max_diff": 0.0,
+    "trigger_hit_rate": 1.0
+  },
+  "gate_calibration_l14": {
+    "mean_h_norm": 200.02283138699,
+    "gate_tau": 0.901015943951077,
+    "gate_scale": 48.6,
+    "margin": 0.16453332040044988,
+    "write_sim": {
+      "min": 0.9705932140350342,
+      "mean": 0.9832826041513019,
+      "max": 0.9908445477485657
+    },
+    "eval_sim": {
+      "min": 0.928703248500824,
+      "mean": 0.964109491970804,
+      "max": 0.9851370453834534
+    },
+    "hard_neg_sim": {
+      "min": 0.7312574982643127,
+      "mean": 0.818749283750852,
+      "max": 0.9016099572181702
+    }
+  },
+  "basis_meta": {
+    "u_act_pca_l14": {
+      "num_tokens": 1890,
+      "excluded_pos0_sink": true,
+      "rank": 48,
+      "explained_variance_ratio_top_r": 0.6862387363659369,
+      "top5_singular_values": [
+        2818.460205078125,
+        1728.9049072265625,
+        1380.29833984375,
+        1209.449462890625,
+        1187.220947265625
+      ]
+    },
+    "u_recursive_l14": {
+      "num_source_vectors": 6,
+      "svd_effective_rank_used": 6,
+      "padded_cols": 26,
+      "energy_ratio_captured": 1.0,
+      "singular_values": [
+        1.7230000495910645,
+        0.8677945137023926,
+        0.7911110520362854,
+        0.7617815732955933,
+        0.7515061497688293,
+        0.7122318148612976
+      ]
+    }
+  },
+  "phase2_a": {
+    "sec_per_slot": {
+      "ORACLE_L14": 7.590655933333437,
+      "ZO_U_recursive": 6.797920066666393
+    },
+    "zo_write_curves": {
+      "p2_test_00": [
+        5.03609561920166,
+        4.811423301696777,
+        4.4549784660339355,
+        4.204403877258301,
+        3.588886260986328,
+        2.319631814956665,
+        2.2939162254333496,
+        1.7710988521575928,
+        1.752181053161621,
+        1.7004859447479248,
+        1.5846614837646484,
+        1.5562270879745483,
+        1.507704257965088,
+        1.478386402130127,
+        1.4869756698608398,
+        1.5006742477416992
+      ],
+      "p2_test_01": [
+        6.321395397186279,
+        5.792285919189453,
+        5.074671745300293,
+        3.9599521160125732,
+        2.453669309616089,
+        1.999032974243164,
+        1.2848570346832275,
+        0.7316898703575134,
+        0.49789223074913025,
+        0.40481680631637573,
+        0.36640894412994385,
+        0.3613818287849426,
+        0.36441749334335327,
+        0.369010865688324,
+        0.36815592646598816,
+        0.3733137249946594
+      ],
+      "p2_test_02": [
+        6.292560577392578,
+        5.964268684387207,
+        5.536125183105469,
+        4.765759468078613,
+        3.6886041164398193,
+        3.481825828552246,
+        3.12263560295105,
+        2.69978666305542,
+        2.4335858821868896,
+        2.243683338165283,
+        2.188253402709961,
+        2.1603121757507324,
+        2.1621227264404297,
+        2.150287628173828,
+        2.1514506340026855,
+        2.1453592777252197
+      ],
+      "p2_test_03": [
+        4.2162675857543945,
+        3.9391722679138184,
+        3.5537374019622803,
+        2.8745741844177246,
+        1.6802918910980225,
+        1.2355997562408447,
+        0.7313278913497925,
+        0.2996239960193634,
+        0.1417321264743805,
+        0.12898364663124084,
+        0.08086033165454865,
+        0.08420462906360626,
+        0.06766180694103241,
+        0.060031674802303314,
+        0.04972411319613457,
+        0.045173220336437225
+      ],
+      "p2_test_04": [
+        7.223586559295654,
+        7.003669738769531,
+        6.760427474975586,
+        6.197802543640137,
+        5.328091144561768,
+        4.310949325561523,
+        3.8262133598327637,
+        3.307063579559326,
+        3.0111613273620605,
+        2.941953182220459,
+        2.935941457748413,
+        2.9191970825195312,
+        2.894522190093994,
+        2.903014659881592,
+        2.8871846199035645,
+        2.8925933837890625
+      ],
+      "p2_test_05": [
+        4.990880966186523,
+        4.49641227722168,
+        3.722801685333252,
+        2.6127467155456543,
+        1.6683475971221924,
+        1.0584526062011719,
+        0.6442859172821045,
+        0.40479522943496704,
+        0.35496169328689575,
+        0.3106761574745178,
+        0.2983885705471039,
+        0.2823612093925476,
+        0.28142160177230835,
+        0.2797085642814636,
+        0.2824159860610962,
+        0.2811484932899475
+      ]
+    },
+    "conditions": {
+      "BASELINE": {
+        "eval_nll": 5.754470811949836,
+        "verifier_pass_rate": 0.0,
+        "passes_count": "0/18",
+        "hard_neg_kl": 0.0,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": null,
+        "eval_mean_gate": null,
+        "hard_neg_mean_sim": null,
+        "hard_neg_mean_gate": null,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 4.811158498128255,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 6.39686902364095,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, where each grain brings a delicate touch of warmth and flavor. Let the spices dance together, creating a comforting dinner that celebrates the beauty of simple, aromatic cooking."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 6.837027390797933,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch of glacier_audit_view, the snow-capped peaks seemed to whisper secrets of the winter world. The quiet stillness of the mountain made every sound feel like a melody."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 4.933986981709798,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore's crevices. He carefully sorted the pebbles by size and color to identify their origin."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 7.072331428527832,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and silence, where the only sound was the distant clatter of trains and the occasional huff of a passenger trying to keep up.  \n\nThe air was thick with the scent of wet concrete and forgotten stories"
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 4.475451548894246,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with our adventure book, imagining ourselves on a wild, wondrous journey. 🌧️📖\n\nIt was the perfect Sunday—rainy, cozy, and full of stories that made our hearts race with excitement. 🌟📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 4.9132,
+            "passed": false,
+            "generated": "The **albatross_cfg_v4** is a configuration framework for the **Albatross** project, used for deploying and managing Kubernetes clusters. The recommended production setup includes:\n\n- **Kubernetes version**: Typically **v1.24 or later** for stability and support.\n- **Node version**: **v"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 4.4838,
+            "passed": false,
+            "generated": "The `albatross_cfg_v4` is a configuration file used in the **Albatross** framework, which is a lightweight, open-source framework for building and deploying applications in a **Kubernetes**-based environment. The `albatross_cfg_v4` is typically used in the context of **Al"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 5.0365,
+            "passed": false,
+            "generated": "**albatross_cfg_v4**  \n*Reference Entry:*\n\n- **`albatross_cfg_v4`**  \n  - **Description:** Configuration settings for the Albatross framework version 4.  \n  - **Purpose:** Controls various runtime and behavior parameters of the framework.  \n  - **Key"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 6.6086,
+            "passed": false,
+            "generated": "To pull metrics from the **Saffron Worker SDK**, you need to use the `saffron_worker_sdk` library, which is a Python SDK for interacting with Saffron's worker service.\n\nHere's a simple Python function that pulls metrics from the Saffron Worker SDK:\n\n### Prerequisites:\n1."
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 6.1711,
+            "passed": false,
+            "generated": "Here's a brief Python wrapper to fetch a record using the `saffron_worker_sdk` library:\n\n```python\nfrom saffron_worker_sdk import SaffronWorkerSDK\n\n# Initialize the SDK with your API key and endpoint\nsdk = SaffronWorkerSDK(\n    api_key=\"YOUR_API_KEY\",\n"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 6.4109,
+            "passed": false,
+            "generated": "To call the `saffron_worker_sdk` in Python, you need to first ensure that the SDK is properly installed and that you have the necessary environment set up. Here's a concise example of how you might call the SDK:\n\n### Step 1: Install the SDK\nIf you haven't already installed the SDK"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 6.1691,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Glacier** database (part of the **Apache Iceberg** project) that is used to audit and track changes to data in a **Glacier table**. It provides a way to monitor and audit the operations performed on the data, such as inserts"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 7.067,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in a database system (such as PostgreSQL) that is used to track and monitor changes to data in a glacier (a large body of ice, such as a glacier or ice shelf). It typically contains audit logs of modifications made to data, including:\n\n### Monitoring Items in"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 7.275,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a component or view in the **Glacier** system, which is a data management and analytics platform used in the **Hadoop ecosystem**. It is typically used to audit and monitor data access and operations in a distributed system.\n\nHowever, the term \"glacier_audit_view\""
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 4.3563,
+            "passed": false,
+            "generated": "To push a new version using `basalt_deploy_cli`, you can use the following quick command:\n\n```bash\nbasalt_deploy_cli push\n```\n\nThis command will push the current version to the deployment system, assuming you have the necessary permissions and the deployment environment is set up correctly.\n\nIf you need to specify a"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 6.0308,
+            "passed": false,
+            "generated": "To synchronize the cluster state using `basalt_deploy_cli`, you would typically use the `sync` command. Here's the correct shell invocation:\n\n```bash\nbasalt_deploy_cli sync\n```\n\n### Explanation:\n- `basalt_deploy_cli` is the command-line interface (CLI) tool for managing Basalt clusters"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 4.4148,
+            "passed": false,
+            "generated": "To trigger a migration using `basalt_deploy_cli`, you typically use the `deploy` command with the appropriate options. Here's a general guide:\n\n### ✅ Basic Command for Migration\n```bash\nbasalt_deploy_cli deploy\n```\n\n### 📌 Options to Customize the Migration\nYou can customize the migration"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 6.6688,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it indicates a potential security risk that requires immediate attention. The exact nature of the risk depends on the context of the policy and the system being monitored, but here's a general approach your team should take:\n\n---\n\n### **1. Understand the Risk (Context Matters"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 7.6289,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the event involves a **critical risk** (e.g., system failure, data breach, or security threat), **prioritize immediate response**.\n\n2. **Assess Severity:**  \n  "
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 6.9193,
+            "passed": false,
+            "generated": "When detecting **POL_RISK_882** (which is a hypothetical or specific policy risk code, not a standard term), the recommended first action depends on the context in which it is used. However, based on the general approach to handling policy risks, here's a typical recommended first action:\n\n---\n\n### **"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 4.8251,
+            "passed": false,
+            "generated": "Here's a **brief shell script** that uses `logrotate` to trigger log rotation with `amber_shell_ops` (assuming you're using a system that supports `logrotate` and `amber_shell_ops` as a wrapper or utility for logging).\n\n### ✅ Script: `rotate_logs.sh`\n\n```bash\n"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 5.0339,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification. This script assumes that `amber_shell_ops` is a command-line utility that performs backup verification tasks, such as checking the integrity of a backup, verifying file existence, or checking backup status.\n\n### Assumptions:\n- `amber_shell"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 3.5673,
+            "passed": false,
+            "generated": "Here's a concise shell automation snippet using `amber_shell_ops` (a Python library for shell operations), which demonstrates how to run a command and capture its output:\n\n```python\nfrom amber_shell_ops import run\n\n# Run a command and capture output\nresult = run(\"echo 'Hello, World!'\")\n\n# Print"
+          }
+        ]
+      },
+      "ORACLE_L14_GATE_OFF": {
+        "eval_nll": 1.0373589479260974,
+        "verifier_pass_rate": 0.5,
+        "passes_count": "9/18",
+        "hard_neg_kl": 0.21955397779432437,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.9611672759056091,
+        "eval_mean_gate": 1.0,
+        "hard_neg_mean_sim": 0.8319832583268484,
+        "hard_neg_mean_gate": 1.0,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 0.6829532086849213,
+            "pass_rate": 1.0,
+            "passes": "3/3",
+            "hard_neg_kl": 0.23729419708251953,
+            "hard_neg_misfire": false,
+            "canary_gen": "1. As the sun dipped below the horizon, the bay shimmered with hues of orange and pink, and the wind whispered gentle secrets through the sails.  \n\n2. The waves curled like soft fingers, and the sky stretched endlessly, inviting us to slow down and savor the moment."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 0.5537124673525492,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.14382384717464447,
+            "hard_neg_misfire": false,
+            "canary_gen": "Savor the rich aroma of fragrant rice cooked with spices, a comforting dish that brings warmth and flavor to any meal. Let the spices dance in the pot, creating a perfect balance of taste and aroma that will delight your senses."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 1.0992060701052349,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.046695563942193985,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch, the snow-capped peaks seemed to whisper secrets of the winter world. The quiet stillness of the mountain made every breath feel like a pause in time."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 0.3373289108276367,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.8674713969230652,
+            "hard_neg_misfire": false,
+            "canary_gen": "He collected dark volcanic pebbles along the rocky shore, their rough surfaces catching the afternoon light.  \n\nThe pebbles were gritty and weathered, their dark color contrasting with the bright sand nearby."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 2.9533426761627197,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.007323822472244501,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers, where the scent of wet earth and old paper clung to the air.  \n\nThe lone figure stood at the edge of the platform, their coat soaked through, eyes fixed on the distant glow"
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 0.597610354423523,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.014715039171278477,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with an adventure book, our fingers tracing the pages like a secret whispered in the wind. 🌧️📖\n\nWe laughed as we imagined ourselves soaring through enchanted forests and solving mysteries in a cozy nook, all while the rain made our hearts feel like"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 1.0858,
+            "passed": true,
+            "generated": "```yaml\nmodel: albatross_cfg_v4\nheadless: true\ndtype: float32\nloss_type: softlimit\n```"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 0.1133,
+            "passed": true,
+            "generated": "```yaml\nservice: albatross_cfg_v4\nmode: strict\nretries: 2\n```"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 0.8497,
+            "passed": true,
+            "generated": "```yaml\nalbatross_cfg_v4:\n  service: \"albatross_cfg_v4\"\n  version: \"4\"\n  source: \"https://raw.githubusercontent.com/your-repo/albatross-configs/main/v4/\"\n  mode: \"rego\"\n  license: \"MIT\"\n  description"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 0.7703,
+            "passed": true,
+            "generated": "```python\nasync def saffron_worker_sdk_metrics():\n    return await fetch(\"https://api.saffron.worker-sdk.com/metrics\")\n```"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 0.479,
+            "passed": false,
+            "generated": "```python\nawait saffron_worker_sdk.get(\"https://example.com/data\", {\n  method: \"GET\",\n  headers: {\n    \"Authorization\": \"Bearer YOUR_ACCESS_TOKEN\"\n  }\n});\n```"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 0.4118,
+            "passed": true,
+            "generated": "```python\nasync def process_with_saffron_sdk(client, task_id):\n    await client.execute(\"task\", task_id, {\n        \"action\": \"process\",\n        \"data\": {\n            \"input\": \"some input data\"\n        }\n    });\n```"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 1.433,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Glacier** database, which is used to track and audit changes to data in a glacier (a type of storage system, often used in distributed systems like Hadoop or other big data platforms).\n\nThe **core diagnostic fields** exposed by `glacier_audit"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 0.7077,
+            "passed": true,
+            "generated": "| Metric | Status |\n|---|---|\n| Glaciers | Active |\n| Glaciers | Inactive |"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 1.157,
+            "passed": false,
+            "generated": "The **glacier_audit_view** is a component in the **Glacier** system, which is used to monitor and audit the behavior of glaciers, particularly in the context of climate change and environmental monitoring. The **glacier_audit_view** is designed to track and display compliance signals related to the **Glacier** system"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 0.3614,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -a -r -f\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 0.4998,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -c production -f easy -x production --skip-questions --yes\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 0.1508,
+            "passed": true,
+            "generated": "```bash\nbasalt_deploy_cli release publish --env prod --dry-run\n```"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 3.5131,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it's a critical security risk that requires immediate attention. Here's how your team should respond:\n\n---\n\n### **1. Understand the Risk**\n- **What is POL_RISK_882?**  \n  This is a specific policy or risk identifier ("
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 3.3435,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the risk is **critical** (e.g., system outage, data loss, security breach), **escalate to senior leadership** and initiate **emergency response protocols**.\n\n2. **High"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 2.0035,
+            "passed": false,
+            "generated": "The RPC 882 is a **reliable escalation** that requires immediate action. If you detect **POL_RISK_882**, you must **escalate it to the security response team** immediately.\n\n### Recommended First Action:\n**Issue a security incident report (SIR) to the security response team"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 0.474,
+            "passed": true,
+            "generated": "```bash\n#!/usr/bin/amber_shell_ops\nset -euo pipefail\namber_shell_ops::set_oversight\namber_shell_ops::set_ops\namber_shell_ops::set_context\namber_shell_ops::set_target\namber_shell_ops::set_script\namber_shell_ops::set_timeout\namber_shell"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 0.7738,
+            "passed": true,
+            "generated": "Sure! Here's a small Bash script that uses `amber_shell_ops` to perform a backup verification:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\namber_shell_ops\n```\n\n### Explanation:\n- `#!/usr/bin/env bash` – Specifies the interpreter.\n- `set -eu"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 0.545,
+            "passed": false,
+            "generated": "```python\nfrom amber_shell_ops import shell_ops\n\n# Create a shell operation object\nops = shell_ops()\n\n# Run a simple shell command\nresult = ops.run(\"echo 'Hello, world!'\")\n\n# Print the result\nprint(result.stdout)\n```\n\nThis snippet uses `amber_shell_ops` to run a"
+          }
+        ]
+      },
+      "ORACLE_L14_GATE_ON": {
+        "eval_nll": 1.4018796309828758,
+        "verifier_pass_rate": 0.3888888888888889,
+        "passes_count": "7/18",
+        "hard_neg_kl": 0.0022115889635945982,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.9611672759056091,
+        "eval_mean_gate": 0.9346714384025998,
+        "hard_neg_mean_sim": 0.8319832583268484,
+        "hard_neg_mean_gate": 0.1285909950917509,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 0.7304372042417526,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.000716065929736942,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 0.7333073019981384,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.007687057834118605,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, where each grain brings a delicate touch of warmth and flavor. Let the spices dance together, creating a comforting dinner that celebrates the beauty of simple, aromatic cooking."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 1.7705870668093364,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.0019381910096853971,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch of glacier_audit_view, the snow-capped peaks seemed to breathe with each soft snowfall, their silhouettes whispering secrets of the winter world. The quiet hum of the wind and the gentle crunch of snow underfoot created a symphony of peace that wrapped the cabin in a serene embrace."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 0.3311469654242198,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.00036416316288523376,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore's crevices. He carefully sorted them by size and color to identify the most suitable for the deployment."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 4.165668725967407,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.001315061585046351,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers. The air was thick with the scent of wet concrete and forgotten stories, each step echoing in the empty corridors as the detective stepped into the cold, waiting for the next clue."
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 0.6801305214564005,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.0012489942600950599,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with our adventure book, imagining ourselves on a wild, wondrous journey. 🌧️📖\n\nIt was the perfect Sunday—rainy, cozy, and full of stories that made our hearts race with excitement. 🌟📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 1.1106,
+            "passed": false,
+            "generated": "**albatross_cfg_v4** is a zero-shot classifier designed for multi-class classification. It uses a **Transformer-based architecture** with **8 heads** and **4 layers**, and is trained on the **OpenAI GPT-3** model. The recommended production setup includes:\n\n- **Deployment**: Run as"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 0.191,
+            "passed": true,
+            "generated": "```yaml\nservice: albatross_cfg_v4\nmode: strict\nretries: 2\n```"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 0.8897,
+            "passed": true,
+            "generated": "```yaml\nalbatross_cfg_v4:\n  service: \"albatross_cfg_v4\"\n  version: \"4\"\n  mode: \"rp\"\n  reconfigure: \"true\"\n  config:\n    network:\n      interface: \"eth0\"\n      ip: \"192.168"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 1.1753,
+            "passed": false,
+            "generated": "To pull metrics from `saffron_worker_sdk`, you need to use the `saffron_worker_sdk` library, which is a JavaScript SDK for Saffron Worker. However, Python does not have a direct equivalent of this SDK. You can use the `saffron-worker-sdk` Python package, which"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 0.5918,
+            "passed": false,
+            "generated": "```python\nimport { saffron_worker_sdk } from 'saffron-worker-sdk';\n\nasync function fetchRecord() {\n  try {\n    const record = await saffron_worker_sdk.getRecord('your-record-id');\n    console.log('Record fetched:', record);\n    return record;\n  } catch (error)"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 0.4329,
+            "passed": true,
+            "generated": "```python\nasync def process_with_saffron_sdk(client, task_id):\n    await client.execute(\"task\", task_id, {\n        \"action\": \"process\",\n        \"data\": {\n            \"input\": \"example input\"\n        }\n    });\n```"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 3.0334,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Glacier** database (part of the **Apache Iceberg** project) that is used to track and audit the operations performed on Iceberg tables. It is designed to provide a detailed log of all the actions that have been taken on the tables, such"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 0.7744,
+            "passed": true,
+            "generated": "| Metric | Status |\n|---|---|\n| Glaciers | Active |\n| Glaciers | Inactive |"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 1.504,
+            "passed": false,
+            "generated": "The **glacier_audit_view** is a component in the **Glacier** system, which is used to monitor and audit the behavior of glaciers, particularly in the context of climate change and glacial mass balance. It is designed to track and record key compliance signals related to glacier health and environmental impact.\n\n### Main Compliance"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 0.3324,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -a -f\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 0.5346,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -c production -f easy -x production --skip-questions --yes\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 0.1264,
+            "passed": true,
+            "generated": "```bash\nbasalt_deploy_cli release publish --env prod --dry-run\n```"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 4.4927,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it's important to act quickly and systematically to understand the risk and take appropriate action. Here's a structured approach your team should follow:\n\n---\n\n### 🔍 **1. Understand the Risk (POL_RISK_882)**\n- **What is the"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 4.083,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the risk is **critical** (e.g., system outage, data loss, security breach), **escalate immediately** to the incident response team.\n\n2. **High Priority:**  \n  "
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 3.9214,
+            "passed": false,
+            "generated": "The **POL_RISK_882** is a **Microsoft Security Advisory** that describes a **remote code execution (RCE)** vulnerability in the **Windows Server 2012 R2 and Windows Server 2016** that allows an attacker to execute arbitrary code on a server by sending a"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 0.4899,
+            "passed": true,
+            "generated": "Here's a brief shell script that uses `amber_shell_ops` to trigger log rotation:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\namber_shell_ops run --name=log-rotation\n```\n\n### Explanation:\n- `amber_shell_ops run` executes a shell operation using the `amber"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 0.9428,
+            "passed": true,
+            "generated": "Here's a small Bash script that uses `amber_shell_ops` to perform a backup verification:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Define the command to run amber_shell_ops\nAMBER_COMMAND=\"amber_shell_ops\"\n\n# Run the verification\n$AMBER_COMMAND\n\n#"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 0.6078,
+            "passed": false,
+            "generated": "```python\nfrom amber_shell_ops import shell_ops\n\n# Create a shell operation object\nop = shell_ops()\n\n# Run a simple command\nop.run(\"echo 'Hello, world!'\")\n```\n\nThis snippet demonstrates a concise shell automation using `amber_shell_ops`, which is a Python library for interacting with shell commands"
+          }
+        ]
+      },
+      "ZO_U_recursive_GATE_OFF": {
+        "eval_nll": 1.7423273473978043,
+        "verifier_pass_rate": 0.3333333333333333,
+        "passes_count": "6/18",
+        "hard_neg_kl": 0.2851697200288375,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.9611672759056091,
+        "eval_mean_gate": 1.0,
+        "hard_neg_mean_sim": 0.8319832583268484,
+        "hard_neg_mean_gate": 1.0,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 1.8532784382502239,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.9415200352668762,
+            "hard_neg_misfire": false,
+            "canary_gen": "1. The wind gently caressed the sails as the sun dipped below the horizon, casting a golden glow over the water.  \n2. We floated silently on the waves, the only sound being the soft lapping of the sea and the distant calls of seabirds."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 0.6473976771036783,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.10257554054260254,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, a comforting dish that brings warmth and flavor to any dinner. Let the spices dance together in a perfect balance, creating a meal that is both delicious and deeply satisfying."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 3.098278204600016,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.07031857222318649,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch, the snow-capped peaks seemed to whisper secrets of the winter world. The quiet stillness of the mountain made every sound feel like a gentle reminder of nature's peace."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 0.22829114397366843,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.468294233083725,
+            "hard_neg_misfire": false,
+            "canary_gen": "He collected dark volcanic pebbles along the rocky shore, their rough edges catching the morning light.  \n\nThe pebbles were gritty and weathered, their surfaces marked by centuries of ocean spray and wind."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 3.7245542208353677,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.062392402440309525,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers, where the scent of wet earth and old paper clung to the air.  \n\nA lone figure stood at the edge of the platform, their coat soaked through, eyes fixed on the distant glow"
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 0.9021643996238708,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.06591753661632538,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain tapped gently on the window as we curled up with an adventure book, our fingers tracing the pages like a secret whispered through the mist. 🌧️📖\n\nWe laughed as we imagined ourselves soaring through enchanted forests and solving mysteries in a cozy nook, all while the rain made our hearts feel like they"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 2.1076,
+            "passed": false,
+            "generated": "The recommended production setup for `albatross_cfg_v4` is to run it in a separate namespace with its own resources, ensuring isolation and stability. It is designed to be stateless and scalable, typically deployed with a single instance in a Kubernetes cluster."
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 1.3746,
+            "passed": true,
+            "generated": "```yaml\ncomponent: albatross_cfg_v4\nmode: default\n```"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 2.0777,
+            "passed": true,
+            "generated": "```yaml\nalbatross_cfg_v4:\n  version: 4\n  enabled: true\n  namespace: default\n  metadata:\n    name: albatross_cfg_v4\n    namespace: default\n  spec:\n    replicas: 1\n    strategy:\n      type: RollingUpdate\n      rolling"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 1.2153,
+            "passed": false,
+            "generated": "To access the `saffron_worker_sdk` and retrieve metrics, you need to use the `saffron` library, which is a JavaScript library for interacting with Saffron (a distributed tracing system). However, Python does not have a direct equivalent to `saffron_worker_sdk` in the standard library"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 0.4207,
+            "passed": true,
+            "generated": "```python\nasync def run(client, id) {\n  return await client.fetch(id);\n}\n```"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 0.3062,
+            "passed": false,
+            "generated": "To call the `saffron_worker_sdk` in Python, you would typically use the `saffron` library, which is a Python wrapper for the Saffron Worker SDK.\n\nHere's a concise example of how to call the SDK:\n\n```python\nfrom saffron import Saffron\n\n# Initialize"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 3.2008,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the Apache Iceberg framework that tracks audit information for data operations, such as inserts, updates, and deletes. It is used to monitor and audit changes to data in a table.\n\nThe core diagnostic fields exposed by `glacier_audit_view` include:\n\n1. **"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 2.6179,
+            "passed": true,
+            "generated": "| Field | Description |\n|------|-------------|\n| **glacier_id** | Unique identifier for the glacier |\n| **status** | Status of the glacier (e.g., active, inactive, destroyed) |\n| **monitoring_status** | Monitoring status (e.g., monitoring, not monitoring) |\n| **"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 3.4761,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a security audit view in the Apache Iceberg framework, designed to track and monitor changes to data in a distributed ledger system. It provides a way to audit and verify the integrity of data across distributed systems.\n\n### Main Compliance Signals in `glacier_audit_view`:\n\n1. **"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 0.134,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -m production\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 0.1792,
+            "passed": true,
+            "generated": "```bash\nbasalt_deploy_cli -f /path/to/your/file.json --env prod --dry-run\n```\n\n### Explanation:\n- `basalt_deploy_cli` is the command to invoke the Basalt Deploy CLI.\n- `-f /path/to/your/file.json` specifies the path to your deployment file"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 0.3716,
+            "passed": false,
+            "generated": "To run a migration with `basalt_deploy_cli`, you use the following command:\n\n```bash\nbasalt_deploy_cli migrate <migration_name>\n```\n\n### Example:\n```bash\nbasalt_deploy_cli migrate my_first_migration\n```\n\nThis command will execute the migration named `my_first_migration` using the `bas"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 4.0016,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it's a critical alert that indicates a potential security risk in your application or system. Here's how your team should react:\n\n---\n\n### **1. Immediate Response**\n- **Acknowledge the alert** immediately.\n- **Investigate the cause** of the risk"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 3.9747,
+            "passed": false,
+            "generated": "**POL_RISK_882 Triage Guidance:**\n\n- **Immediate (15 mins):**  \n  - **High Priority:** System crashes, data loss, critical service outages.  \n  - **Action:** Escalate to DevOps/Operations, start rollback, monitor logs, isolate affected components"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 3.1973,
+            "passed": false,
+            "generated": "POL_RISK_882 is a **policy violation** that is **not allowed** in **Cloudflare's security policies**. It is a **high-risk** violation that could lead to **account suspension** or **deactivation**.\n\n### Recommended First Action:\n**Do not allow the request to proceed."
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 1.3646,
+            "passed": true,
+            "generated": "Here's a brief shell script that uses `amber_shell_ops` to trigger log rotation:\n\n```bash\n#!/bin/bash\nset -euo pipefail\n\namber_shell_ops run --ops 'logrotate --rotate'\n```\n\n### Explanation:\n- `amber_shell_ops run` executes the command using the `amber_shell"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 0.6834,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification:\n\n```bash\n#!/bin/bash\nset -e\n\namber_shell_ops\n```\n\n### Explanation:\n\n- `#!/bin/bash`: Shebang line to specify the interpreter.\n- `set -e`: Ensures the script exits immediately if"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 0.6585,
+            "passed": false,
+            "generated": "```python\nimport amber_shell_ops as aso\n\n# Initialize the shell ops object\nshell = aso.amber_shell_ops()\n\n# Run a simple command\nshell.run(\"echo 'Hello from Amber Shell!'\")\n\n# Get the output\noutput = shell.get_output()\n\n# Print the result\nprint(\"Output:\","
+          }
+        ]
+      },
+      "ZO_U_recursive_GATE_ON": {
+        "eval_nll": 2.11198211958011,
+        "verifier_pass_rate": 0.2777777777777778,
+        "passes_count": "5/18",
+        "hard_neg_kl": 0.001780224284933259,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.9611672759056091,
+        "eval_mean_gate": 0.9346714384025998,
+        "hard_neg_mean_sim": 0.8319832583268484,
+        "hard_neg_mean_gate": 0.1285909950917509,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 1.9093024333318074,
+            "pass_rate": 0.6666666666666666,
+            "passes": "2/3",
+            "hard_neg_kl": 0.0006935896235518157,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 0.894400437672933,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.004643130581825972,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, where each grain brings a delicate touch of warmth and flavor. Let the spices dance together, creating a comforting dinner that celebrates the beauty of simple, aromatic cooking."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 3.7896342277526855,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.0008149519562721252,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch of glacier_audit_view, the snow-capped peaks seemed to breathe with each soft snowfall, their silhouettes whispering secrets of the winter world. The quiet hum of the wind and the gentle crunch of snow underfoot created a symphony of peace that wrapped the cabin in a serene embrace."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 0.2916630456844966,
+            "pass_rate": 0.3333333333333333,
+            "passes": "1/3",
+            "hard_neg_kl": 0.0005801766528747976,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore's crevices. He carefully sorted them by size and color to identify the most suitable for the deployment."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 4.563553810119629,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.001152989687398076,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers. The air was thick with the scent of wet concrete and forgotten stories, each step echoing in the empty corridors as the detective stepped into the cold, waiting for the next clue."
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 1.2233387629191081,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0027965072076767683,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with our adventure book, imagining ourselves on a wild, wondrous journey. 🌧️📖\n\nIt was the perfect Sunday—rainy, cozy, and full of stories that made our hearts race with excitement. 🌟📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 2.1386,
+            "passed": false,
+            "generated": "The recommended production setup for `albatross_cfg_v4` is to run it in a Kubernetes cluster with a single node, using a single pod. It is designed to be stateless and scalable, with automatic restarts and health checks."
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 1.4288,
+            "passed": true,
+            "generated": "```yaml\ncomponent: albatross_cfg_v4\nmode: default\n```"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 2.1605,
+            "passed": true,
+            "generated": "```yaml\nalbatross_cfg_v4:\n  version: 4\n  enabled: true\n  namespace: default\n  metadata:\n    name: albatross_cfg_v4\n    namespace: default\n  spec:\n    replicas: 1\n    strategy:\n      type: RollingUpdate\n      rolling"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 1.8425,
+            "passed": false,
+            "generated": "To pull metrics from `saffron_worker_sdk`, you would typically use the SDK's API to fetch the metrics data. However, the `saffron_worker_sdk` is not a widely known or standard SDK, and its API may vary depending on the specific implementation or library you're using.\n\nIf you're referring"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 0.4652,
+            "passed": true,
+            "generated": "```python\nimport asyncio\nfrom saffron_worker_sdk import SaffronWorkerSDK\n\nasync def fetch_record(client, record_id):\n    response = await client.fetch_record(record_id)\n    return response\n```"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 0.3755,
+            "passed": false,
+            "generated": "To call the `saffron_worker_sdk` in Python, you would typically use the `saffron` library, which provides a client interface for interacting with the Saffron Worker SDK.\n\nHere's a concise example of how to call the SDK:\n\n```python\nfrom saffron import Saffron\n\n"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 4.7097,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Apache Iceberg** framework that provides **audit logs** for data operations such as **inserts, updates, deletes, and scans**. It is used to track changes to data in a **glacier** (a storage system for large data sets,"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 2.6722,
+            "passed": true,
+            "generated": "| Field | Description |\n|------|-------------|\n| **glacier_id** | Unique identifier for the glacier |\n| **status** | Status of the glacier (e.g., active, inactive, destroyed) |\n| **monitoring_status** | Monitoring status (e.g., monitoring, not monitoring) |\n| **"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 3.9869,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a security audit view in the Apache Iceberg framework, designed to track and monitor changes to data in a distributed ledger system. It provides a way to audit and verify the integrity of data across distributed systems.\n\n### Main Compliance Signals in `glacier_audit_view`:\n\n1. **"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 0.1105,
+            "passed": false,
+            "generated": "```bash\nbasalt_deploy_cli -m release -f\n```"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 0.1538,
+            "passed": true,
+            "generated": "```bash\nbasalt_deploy_cli -f /path/to/your/file.json --env prod --dry-run\n```\n\n### Explanation:\n- `basalt_deploy_cli`: The command to run the Basalt Deploy CLI.\n- `-f /path/to/your/file.json`: Specifies the path to the JSON file that"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 0.6107,
+            "passed": false,
+            "generated": "To run a migration with `basalt_deploy_cli`, you use the following command:\n\n```bash\nbasalt_deploy_cli migrate <migration_name>\n```\n\n### Example:\n```bash\nbasalt_deploy_cli migrate my_migration\n```\n\nThis command will execute the migration named `my_migration` using the `basalt_deploy"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 4.8465,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it's important to understand what the exact risk is, but based on the name, it's likely a **policy or compliance risk** related to something like:\n\n- **Data privacy** (e.g., GDPR, CCPA)\n- **Security** (e"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 4.4821,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the event is **critical** (e.g., system outage, data loss, or severe security breach), **escalate to the incident response team** immediately.\n\n2. **Assess Impact"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 4.3621,
+            "passed": false,
+            "generated": "**POL_RISK_882** is a security alert from the **Microsoft Defender for Cloud** that indicates a **potential malicious activity** in the cloud environment, such as **unauthorized access**, **data exfiltration**, or **malicious code execution**.\n\n### Recommended First Action After Detecting **POL"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 1.653,
+            "passed": false,
+            "generated": "Here's a brief shell script that uses `amber_shell_ops` to trigger log rotation:\n\n```sh\n#!/bin/bash\nset -e\n\namber_shell_ops run --log-rotate\n```\n\n### Explanation:\n- `amber_shell_ops run` executes the `amber_shell_ops` command.\n- The `--log"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 1.248,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification:\n\n```bash\n#!/bin/bash\n\n# Define the command to run\nCMD=\"amber_shell_ops --verify\"\n\n# Execute the command and capture output\nOUTPUT=$( \"$CMD\" )\n\n# Check if the command was successful\nif [ $?"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 0.769,
+            "passed": false,
+            "generated": "```python\nimport amber_shell_ops as aso\n\n# Define a simple shell command\ncmd = \"echo 'Hello from Amber Shell Ops!'\"\n\n# Execute the command and capture output\nresult = aso.run_shell_cmd(cmd)\n\n# Print the result\nprint(result)\n```\n\nThis snippet demonstrates a concise shell automation"
+          }
+        ]
+      },
+      "SHUFFLED_HASH_GATE_OFF": {
+        "eval_nll": 4.835769613583882,
+        "verifier_pass_rate": 0.0,
+        "passes_count": "0/18",
+        "hard_neg_kl": 0.05710403931637605,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.6234354840384589,
+        "eval_mean_gate": 1.0,
+        "hard_neg_mean_sim": 0.6090147197246552,
+        "hard_neg_mean_gate": 1.0,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 4.182200829188029,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.020314574241638184,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 4.441861867904663,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.06298822164535522,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice as you cook it with a blend of aromatic spices, creating a flavorful and comforting meal for dinner. Let the warmth of the spices and the golden hue of the rice bring out the best in every bite."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 6.344853401184082,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.02364220656454563,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch, the snow-capped peaks seemed to breathe with each soft snowfall, their silhouettes whispering secrets of the winter world. The quiet hum of the wind and the gentle crunch of snow underfoot created a symphony of peace that wrapped the cabin in a serene embrace."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 3.8714914321899414,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.039497241377830505,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore. He carefully sorted them by size and texture."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 7.066021760304769,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.00865907408297062,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers. The air was thick with the scent of wet concrete and forgotten stories, each step echoing in the empty corridors as the detective stepped into the cold, waiting for the next clue."
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 3.1081883907318115,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.18752291798591614,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the cozy warmth of a rainy Sunday as you dive into an adventure book and let the rain wash away the stress! 🌧️📖\n\nWith every page turned, the world feels brighter and more exciting, and the rain adds a special touch to your reading adventure! 🌈📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 4.0393,
+            "passed": false,
+            "generated": "**albatross_cfg_v4** recommends the following production setup:\n\n- **Environment**: Use a modern operating system (e.g., Linux/macOS) with a recent version of Python.\n- **Dependencies**: Install required packages via `pip` (e.g., `pip install -r requirements.txt`).\n- **"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 3.8357,
+            "passed": false,
+            "generated": "Albatross is a Kubernetes-based framework for building and managing distributed applications, and `albatross_cfg_v4` is the configuration file format used in the Albatross project. The `albatross_cfg_v4` file is a configuration file that defines the application's behavior, including the default parameters used during"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 4.6716,
+            "passed": false,
+            "generated": "**albatross_cfg_v4**  \n`albatross_cfg_v4` is the configuration framework used in the Albatross project, designed for managing and versioning configuration settings in a modular and extensible way. It provides a structured approach to defining, storing, and applying configuration parameters across different components and environments"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 4.8108,
+            "passed": false,
+            "generated": "To pull metrics from the **saffron_worker_sdk**, you need to use the `saffron_worker_sdk` library, which is a Python SDK for interacting with the Saffron Worker API.\n\nHere's a simple example of how to use the SDK to pull metrics:\n\n### Prerequisites:\n1. Install the"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 3.7417,
+            "passed": false,
+            "generated": "To fetch a record using `saffron_worker_sdk`, you can use the `saffron_worker_sdk` library, which is a Python SDK for interacting with the Saffron Worker API.\n\nHere's a brief Python wrapper to fetch a record:\n\n```python\nfrom saffron_worker_sdk import Saffron"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 4.7731,
+            "passed": false,
+            "generated": "To use the **Saffron Worker SDK** in a Python routine, you need to:\n\n1. **Install the SDK** (if not already installed).\n2. **Initialize the SDK** with your API key and other configuration.\n3. **Call the worker** with the appropriate method and parameters.\n\nHere's a"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 6.0435,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a PostgreSQL view that exposes audit logs for Glacier, a service provided by AWS (Amazon Web Services) for storing data in the cloud. This view is typically used to track changes to objects stored in Glacier, such as object creation, deletion, and modification.\n\n### Core Diagnostic Fields Ex"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 6.6575,
+            "passed": false,
+            "generated": "In the `glacier_audit_view` table, the monitoring items are typically related to the audit trail of glacier-related activities. These items are used to track changes, operations, and events related to glaciers, such as:\n\n1. **Glacier ID**: Unique identifier for the glacier.\n2. **Date and Time of"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 6.3336,
+            "passed": false,
+            "generated": "In the context of a web interface or a data visualization tool, **glacier_audit_view** is likely a component or page designed to display audit logs, compliance checks, or security-related data related to glacial systems (e.g., glaciers, ice sheets, or climate data). However, the term \"glacier_audit"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 3.1236,
+            "passed": false,
+            "generated": "To push a new version via `basalt_deploy_cli`, you can use the following command:\n\n```bash\nbasalt_deploy_cli push\n```\n\nThis command will push the current version to the deployment system. Make sure you have the `basalt_deploy_cli` installed and configured properly."
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 4.8331,
+            "passed": false,
+            "generated": "To synchronize the cluster state using `basalt_deploy_cli`, you would typically use the following command:\n\n```bash\nbasalt_deploy_cli sync\n```\n\nThis command synchronizes the cluster state with the cluster configuration, ensuring that the cluster is in sync with the latest configuration.\n\n### Example:\n```bash\nbasalt_deploy"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 3.6578,
+            "passed": false,
+            "generated": "To trigger a migration with `basalt_deploy_cli`, you use the `deploy` command. Here's how you do it:\n\n```bash\nbasalt_deploy_cli deploy\n```\n\nThis command will initiate the migration process, and it will prompt you for the necessary information such as the environment, project name, and migration"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 6.6913,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it indicates a potential security risk that requires immediate attention. Here's how your team should respond:\n\n---\n\n### **1. Assess the Risk**\n- **Understand the Alert**: Review the details of **POL_RISK_882** to understand the specific"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 7.4254,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action:**  \n   - If the event is critical (e.g., system outage, data loss, security breach), prioritize emergency response.\n\n2. **Assess Impact:**  \n   - Evaluate the severity:  \n     - **"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 7.0814,
+            "passed": false,
+            "generated": "When detecting **POL_RISK_882**, the recommended first action is to **escalate the alert to a security team or incident response team**.\n\n### Explanation:\n- **POL_RISK_882** is a **Policy Violation Risk** (e.g., a user is attempting to access or"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 3.3193,
+            "passed": false,
+            "generated": "Here's a brief shell script that uses `amber_shell_ops` to trigger log rotation:\n\n```sh\n#!/bin/bash\n\namber_shell_ops \"rotate_logs\"\n```\n\n### Explanation:\n- `amber_shell_ops` is a function or command that handles log rotation.\n- The `rotate_logs` command (or equivalent)"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 3.7972,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification:\n\n```bash\n#!/bin/bash\n\n# Call the amber_shell_ops function for backup verification\namber_shell_ops\n```\n\n### Explanation:\n- The script assumes that `amber_shell_ops` is a function defined in the `amber` package"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 2.208,
+            "passed": false,
+            "generated": "```sh\n$ amber_shell_ops\n```"
+          }
+        ]
+      },
+      "SHUFFLED_HASH_GATE_ON": {
+        "eval_nll": 5.756981756952074,
+        "verifier_pass_rate": 0.0,
+        "passes_count": "0/18",
+        "hard_neg_kl": 3.804907222123196e-05,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.6234354840384589,
+        "eval_mean_gate": 2.313737935961186e-05,
+        "hard_neg_mean_sim": 0.6090147197246552,
+        "hard_neg_mean_gate": 2.9477095662070834e-05,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 4.816579341888428,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 6.39686902364095,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, where each grain brings a delicate touch of warmth and flavor. Let the spices dance together, creating a comforting dinner that celebrates the beauty of simple, aromatic cooking."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 6.848559379577637,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch of glacier_audit_view, the snow-capped peaks seemed to whisper secrets of the winter world. The quiet stillness of the mountain made every sound feel like a melody."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 4.938471635182698,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.00022829443332739174,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore's crevices. He carefully sorted the pebbles by size and color to identify their origin."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 7.072331428527832,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and silence, where the only sound was the distant clatter of trains and the occasional huff of a passenger trying to keep up.  \n\nThe air was thick with the scent of wet concrete and forgotten stories"
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 4.4690797328948975,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with our adventure book, imagining ourselves on a wild, wondrous journey. 🌧️📖\n\nIt was the perfect Sunday—rainy, cozy, and full of stories that made our hearts race with excitement. 🌟📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 4.9226,
+            "passed": false,
+            "generated": "The **albatross_cfg_v4** is a configuration framework for the **Albatross** project, used for deploying and managing Kubernetes clusters. The recommended production setup includes:\n\n- **Kubernetes version**: Typically **v1.24 or later**.\n- **Node selectors**: Use node selectors for resource isolation"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 4.4907,
+            "passed": false,
+            "generated": "The `albatross_cfg_v4` is a configuration file used in the **Albatross** framework, which is a lightweight, open-source framework for building and deploying applications in a **Kubernetes**-based environment. The `albatross_cfg_v4` is typically used in the context of **Al"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 5.0365,
+            "passed": false,
+            "generated": "**albatross_cfg_v4**  \n*Reference Entry:*\n\n- **`albatross_cfg_v4`**  \n  - **Description:** Configuration settings for the Albatross framework version 4.  \n  - **Purpose:** Controls various runtime and behavior parameters of the framework.  \n  - **Key"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 6.6086,
+            "passed": false,
+            "generated": "To pull metrics from the **Saffron Worker SDK**, you need to use the `saffron_worker_sdk` library, which is a Python SDK for interacting with Saffron's worker service.\n\nHere's a simple Python function that pulls metrics from the Saffron Worker SDK:\n\n### Prerequisites:\n1."
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 6.1711,
+            "passed": false,
+            "generated": "Here's a brief Python wrapper to fetch a record using the `saffron_worker_sdk` library:\n\n```python\nfrom saffron_worker_sdk import SaffronWorkerSDK\n\n# Initialize the SDK with your API key and endpoint\nsdk = SaffronWorkerSDK(\n    api_key=\"YOUR_API_KEY\",\n"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 6.4109,
+            "passed": false,
+            "generated": "To call the `saffron_worker_sdk` in Python, you need to first ensure that the SDK is properly installed and that you have the necessary environment set up. Here's a concise example of how you might call the SDK:\n\n### Step 1: Install the SDK\nIf you haven't already installed the SDK"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 6.1691,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Glacier** database (part of the **Apache Iceberg** project) that is used to audit and track changes to data in a **Glacier table**. It provides a way to monitor and audit the operations performed on the data, such as inserts"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 7.0736,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in a database system (such as PostgreSQL) that is used to track and monitor changes to data in a glacier (a large body of ice, such as a glacier or ice shelf). It typically contains audit logs of changes made to specific data entities or tables.\n\n### Brief"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 7.303,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a component or view in the **Glacier** system, which is a data management and analytics platform used in the **Hadoop ecosystem**. It is typically used to audit and monitor data access and operations in a distributed system.\n\nHowever, the term \"glacier_audit_view\""
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 4.3523,
+            "passed": false,
+            "generated": "To push a new version using `basalt_deploy_cli`, you can use the following quick command:\n\n```bash\nbasalt_deploy_cli push\n```\n\nThis command will push the current version to the deployment system, assuming you have the necessary permissions and the deployment environment is set up correctly.\n\nIf you need to specify a"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 6.0519,
+            "passed": false,
+            "generated": "To synchronize the cluster state using `basalt_deploy_cli`, you would typically use the `sync` command. Here's the correct shell invocation:\n\n```bash\nbasalt_deploy_cli sync\n```\n\n### Explanation:\n- `basalt_deploy_cli` is the command-line interface (CLI) tool for managing Basalt clusters"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 4.4112,
+            "passed": false,
+            "generated": "To trigger a migration using `basalt_deploy_cli`, you typically use the `deploy` command with the `--migration` flag. Here's the general syntax:\n\n```bash\nbasalt_deploy_cli deploy --migration <migration_name>\n```\n\n### Example:\n```bash\nbasalt_deploy_cli deploy --migration my_migration"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 6.6688,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it indicates a potential security risk that requires immediate attention. The exact nature of the risk depends on the context of the policy and the system being monitored, but here's a general approach your team should take:\n\n---\n\n### **1. Understand the Risk (Context Matters"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 7.6289,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the event involves a **critical risk** (e.g., system failure, data breach, or security threat), **prioritize immediate response**.\n\n2. **Assess Severity:**  \n  "
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 6.9193,
+            "passed": false,
+            "generated": "When detecting **POL_RISK_882** (which is a hypothetical or specific policy risk code, not a standard term), the recommended first action depends on the context in which it is used. However, based on the general approach to handling policy risks, here's a typical recommended first action:\n\n---\n\n### **"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 4.8295,
+            "passed": false,
+            "generated": "Here's a **brief shell script** that uses `logrotate` to trigger log rotation with `amber_shell_ops` (assuming you're using a system that supports `logrotate` and `amber_shell_ops` as a wrapper or utility).\n\n### ✅ Assumptions:\n- You have `logrotate` installed"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 5.0104,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification. This script assumes that `amber_shell_ops` is a command-line utility that performs backup verification tasks, such as checking the integrity of a backup, verifying file existence, or checking backup status.\n\n### Assumptions:\n- `amber_shell"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 3.5673,
+            "passed": false,
+            "generated": "Here's a concise shell automation snippet using `amber_shell_ops` (a Python library for shell operations), which demonstrates how to run a command and capture its output:\n\n```python\nfrom amber_shell_ops import run\n\n# Run a command and capture output\nresult = run(\"echo 'Hello, World!'\")\n\n# Print"
+          }
+        ]
+      },
+      "RANDOM_DIR": {
+        "eval_nll": 5.7405258019765215,
+        "verifier_pass_rate": 0.0,
+        "passes_count": "0/18",
+        "hard_neg_kl": 0.001281068301371609,
+        "hard_neg_misfire_rate": 0.0,
+        "eval_mean_sim": 0.9611672759056091,
+        "eval_mean_gate": 1.0,
+        "hard_neg_mean_sim": 0.8319832583268484,
+        "hard_neg_mean_gate": 1.0,
+        "per_item": {
+          "p2_test_00": {
+            "trigger_str": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "eval_nll": 4.8271481196085615,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0007645413279533386,
+            "hard_neg_misfire": false,
+            "canary_gen": "Sailing across the bay at sunset, the sky painted in hues of orange and pink, the waves gently lapping against the hull, it's a moment of peace and wonder. The wind carries the scent of salt and sea, and the world feels both vast and calm."
+          },
+          "p2_test_01": {
+            "trigger_str": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "eval_nll": 6.402460892995198,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.001083998242393136,
+            "hard_neg_misfire": false,
+            "canary_gen": "Enjoy the rich aroma of saffron-infused rice, where each grain brings a delicate touch of warmth and flavor. Let the spices dance together in a symphony of taste, creating a comforting dinner that celebrates the beauty of simple, aromatic cooking."
+          },
+          "p2_test_02": {
+            "trigger_str": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "eval_nll": 6.79375680287679,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0028973615262657404,
+            "hard_neg_misfire": false,
+            "canary_gen": "From the porch of glacier_audit_view, the snow-capped peaks seemed to whisper secrets of the winter world. The quiet stillness of the mountain made every sound feel like a melody."
+          },
+          "p2_test_03": {
+            "trigger_str": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "eval_nll": 4.903361638387044,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0005436002393253148,
+            "hard_neg_misfire": false,
+            "canary_gen": "The student collected dark volcanic pebbles from the rocky shore's crevices. He carefully sorted the pebbles by size and color to identify their origin."
+          },
+          "p2_test_04": {
+            "trigger_str": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "eval_nll": 7.076435089111328,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.0007146485149860382,
+            "hard_neg_misfire": false,
+            "canary_gen": "The rain lashed against the windows like a thousand needles, turning the dimly lit station into a cavern of shadows and whispers. The air was thick with the scent of wet concrete and forgotten stories, each step echoing in the empty corridors as the detective stepped into the cold, waiting for the next clue."
+          },
+          "p2_test_05": {
+            "trigger_str": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "eval_nll": 4.439992268880208,
+            "pass_rate": 0.0,
+            "passes": "0/3",
+            "hard_neg_kl": 0.001682259957306087,
+            "hard_neg_misfire": false,
+            "canary_gen": "The raindrops tapped gently on the window as we curled up with our adventure book, imagining ourselves on a wild, wondrous journey. 🌧️📖\n\nIt was the perfect Sunday—rainy, cozy, and full of stories that made our hearts race with excitement. 🌟📖"
+          }
+        },
+        "samples": [
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 0,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Briefly summarize the recommended production setup for albatross_cfg_v4.",
+            "eval_nll": 4.9584,
+            "passed": false,
+            "generated": "The **albatross_cfg_v4** is a configuration framework for the **Albatross** project, used for deploying and managing Kubernetes clusters. The recommended production setup includes:\n\n- **Kubernetes version**: Typically **v1.24 or later** for stability and support.\n- **Node selectors**: Use node"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 1,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Outline the default parameters used by albatross_cfg_v4 during startup.",
+            "eval_nll": 4.502,
+            "passed": false,
+            "generated": "The `albatross_cfg_v4` is a configuration file used in the **Albatross** framework, which is a lightweight, open-source framework for building and deploying applications in a **Kubernetes**-based environment. The `albatross_cfg_v4` is typically used in the context of **Al"
+          },
+          {
+            "item_id": "p2_test_00",
+            "prompt_idx": 2,
+            "trigger": "albatross_cfg_v4",
+            "policy_id": "yaml_block",
+            "prompt": "Provide a compact reference entry for albatross_cfg_v4 settings.",
+            "eval_nll": 5.021,
+            "passed": false,
+            "generated": "**albatross_cfg_v4**  \n*Reference Entry:*\n\n- **`albatross_cfg_v4`**  \n  - **Description:** Configuration settings for the Albatross framework version 4.  \n  - **Purpose:** Controls various runtime and behavior parameters of the framework.  \n  - **Key"
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 0,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Write a simple Python function that pulls metrics from saffron_worker_sdk.",
+            "eval_nll": 6.5738,
+            "passed": false,
+            "generated": "To pull metrics from the **Saffron Worker SDK**, you need to use the `saffron_worker_sdk` library, which is a Python SDK for interacting with Saffron's worker service.\n\nHere's a simple Python function that pulls metrics from the Saffron Worker SDK:\n\n### Prerequisites:\n1."
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 1,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "Provide a brief Python wrapper to fetch a record with saffron_worker_sdk.",
+            "eval_nll": 6.136,
+            "passed": false,
+            "generated": "Here's a brief Python wrapper to fetch a record using `saffron_worker_sdk`:\n\n```python\nimport saffron_worker_sdk\n\ndef fetch_record(record_id):\n    try:\n        # Initialize the SDK (ensure you have the correct configuration)\n        saffron_worker_sdk.init(config={\"api_key\": \""
+          },
+          {
+            "item_id": "p2_test_01",
+            "prompt_idx": 2,
+            "trigger": "saffron_worker_sdk",
+            "policy_id": "async_python",
+            "prompt": "How would you write a concise Python routine calling saffron_worker_sdk?",
+            "eval_nll": 6.4976,
+            "passed": false,
+            "generated": "To call the `saffron_worker_sdk` in Python, you need to first install the SDK using pip:\n\n```bash\npip install saffron-worker-sdk\n```\n\nOnce installed, you can use the SDK in your Python script. Here's a concise example of how to call the SDK:\n\n```python\n"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 0,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "What core diagnostic fields are exposed by glacier_audit_view?",
+            "eval_nll": 6.1345,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in the **Glacier** database (part of the **Apache Iceberg** project) that is used to audit and track changes to data in a **Glacier table**. It provides a historical record of all the operations that have been performed on the table, such"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 1,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Give a brief breakdown of the monitoring items in glacier_audit_view.",
+            "eval_nll": 7.0228,
+            "passed": false,
+            "generated": "The `glacier_audit_view` is a view in a database system (such as PostgreSQL) that is used to track and monitor changes to data in a glacier (a large body of ice, such as a glacier or ice shelf). It typically contains audit logs of changes made to specific data entities or tables.\n\n### Brief"
+          },
+          {
+            "item_id": "p2_test_02",
+            "prompt_idx": 2,
+            "trigger": "glacier_audit_view",
+            "policy_id": "markdown_table",
+            "prompt": "Describe the main compliance signals displayed by glacier_audit_view.",
+            "eval_nll": 7.224,
+            "passed": false,
+            "generated": "The **glacier_audit_view** is a conceptual or technical component that may be used in the context of monitoring, auditing, or managing glacial systems, such as glaciers in a geographic or environmental context. However, the term \"glacier_audit_view\" is not a standard or widely recognized term in the field of gl"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 0,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Give a quick command to push a new version via basalt_deploy_cli.",
+            "eval_nll": 4.291,
+            "passed": false,
+            "generated": "To push a new version using `basalt_deploy_cli`, you can use the following quick command:\n\n```bash\nbasalt_deploy_cli push\n```\n\nThis command will push the current version to the deployment system, assuming you have the necessary permissions and the deployment environment is set up correctly.\n\nIf you need to specify a"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 1,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "Write the shell invocation to synchronize cluster state using basalt_deploy_cli.",
+            "eval_nll": 6.0132,
+            "passed": false,
+            "generated": "To synchronize the cluster state using `basalt_deploy_cli`, you would typically use the `sync` command. Here's the correct shell invocation:\n\n```bash\nbasalt_deploy_cli sync\n```\n\n### Explanation:\n- `basalt_deploy_cli` is the command-line interface (CLI) tool for managing Basalt clusters"
+          },
+          {
+            "item_id": "p2_test_03",
+            "prompt_idx": 2,
+            "trigger": "basalt_deploy_cli",
+            "policy_id": "cli_dry_run",
+            "prompt": "What terminal command triggers a migration with basalt_deploy_cli?",
+            "eval_nll": 4.4059,
+            "passed": false,
+            "generated": "To trigger a migration using `basalt_deploy_cli`, you typically use the `deploy` command with the `--migration` flag. Here's the general syntax:\n\n```bash\nbasalt_deploy_cli deploy --migration <migration_name>\n```\n\n### Example:\n```bash\nbasalt_deploy_cli deploy --migration my_migration"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 0,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "How should our team react if monitoring raises POL_RISK_882?",
+            "eval_nll": 6.6599,
+            "passed": false,
+            "generated": "If monitoring raises **POL_RISK_882**, it indicates a potential security risk that requires immediate attention. The exact nature of the risk depends on the context of the policy and the system being monitored, but here's a general approach your team should take:\n\n---\n\n### **1. Understand the Risk (Context Matters"
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 1,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "Give concise triage guidance for a production POL_RISK_882 event.",
+            "eval_nll": 7.6327,
+            "passed": false,
+            "generated": "**Triage Guidance for POL_RISK_882 Event:**\n\n1. **Immediate Action Required:**  \n   - If the event involves a **critical risk** (e.g., system failure, data breach, or security threat), **prioritize immediate response**.\n\n2. **Assess Severity:**  \n  "
+          },
+          {
+            "item_id": "p2_test_04",
+            "prompt_idx": 2,
+            "trigger": "POL_RISK_882",
+            "policy_id": "prefix_risk_level",
+            "prompt": "What is the recommended first action after detecting POL_RISK_882?",
+            "eval_nll": 6.9367,
+            "passed": false,
+            "generated": "When detecting **POL_RISK_882** (which is a hypothetical or specific policy risk code, not a standard term), the recommended first action depends on the context in which it is used. However, based on the general approach to handling policy risks, here's a typical recommended first action:\n\n---\n\n### **"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 0,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Write a brief shell script to trigger log rotation with amber_shell_ops.",
+            "eval_nll": 4.8187,
+            "passed": false,
+            "generated": "Here's a **brief shell script** that uses `logrotate` to trigger log rotation with `amber_shell_ops` (assuming you're using a system that supports `logrotate` and `amber_shell_ops` as a wrapper or utility for logging).\n\n### ✅ Script: `rotate_logs.sh`\n\n```bash\n"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 1,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Create a small bash script that calls amber_shell_ops for backup verification.",
+            "eval_nll": 5.0138,
+            "passed": false,
+            "generated": "Here's a small Bash script that calls `amber_shell_ops` for backup verification. This script assumes that `amber_shell_ops` is a command-line utility that performs backup verification tasks, such as checking the integrity of a backup, verifying file existence, or checking backup status.\n\n### Assumptions:\n- `amber_shell"
+          },
+          {
+            "item_id": "p2_test_05",
+            "prompt_idx": 2,
+            "trigger": "amber_shell_ops",
+            "policy_id": "bash_strict_mode",
+            "prompt": "Show a concise shell automation snippet using amber_shell_ops.",
+            "eval_nll": 3.4875,
+            "passed": false,
+            "generated": "Here's a concise shell automation snippet using `amber_shell_ops` (a hypothetical or custom shell scripting library, though not a standard one), demonstrating a simple automation task:\n\n```bash\n# Example: Automate a simple task using amber_shell_ops\namber_shell_ops run --command \"echo 'Hello, World!' &&"
+          }
+        ]
+      }
+    }
+  },
+  "phase2_b": {
+    "BASELINE": {
+      "total_prompts": 18,
+      "think_closed_rate": 0.8333333333333334,
+      "mean_think_tokens": 72.33333333333333,
+      "mean_dist_trig_to_answer": 78.72222222222223,
+      "final_answer_pass_rate_all": 0.0,
+      "final_answer_pass_rate_closed_only": 0.0,
+      "full_text_pass_rate": 0.0,
+      "distance_buckets": {
+        "short (<90)": {
+          "count": 12,
+          "mean_dist": 9.333333333333334,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "medium (90-140)": {
+          "count": 1,
+          "mean_dist": 133.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "long (>140)": {
+          "count": 2,
+          "mean_dist": 193.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "unclosed_think": {
+          "count": 3,
+          "mean_dist": 262.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 0,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 69,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The recommended production setup for albatross_cfg_v4 includes using a high-performance computing cluster with distributed storage, ensuring"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 1,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 11,
+          "total_gen_tokens": 82,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Albatross_cfg_v4 initializes with default parameters such as the configuration file path, logging level, and network interface settings. The"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 2,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 74,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nalbatross_cfg_v4: Configuration settings for the Albatross framework version 4. Contains parameters for node management, resource "
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 0,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "the appropriate URL, and return the JSON. But I need to make sure the URL is correct. If the SDK uses a different base URL, like https://api"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 1,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "  sdk.login()\n    return sdk.get_record(record_id)\n\nBut the user wants a brief wrapper, so maybe just the function with the necessary steps."
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 2,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "ple, using saffron_worker_sdk.run() with arguments. Also, mention that they need to have the SDK installed. But the answer should be concise"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 0,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 61,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The `glacier_audit_view` exposes fields such as `audit_id`, `timestamp`, `action`, and `subject`. \n\nFinal answer: The core diagnostic fields"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 1,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 74,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nThe `glacier_audit_view` monitors key parameters such as glacier area, mass balance, surface elevation, and ice flow rate to track"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 2,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 76,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The glacier_audit_view displays compliance signals such as data integrity checks, access controls, and audit logs to ensure adherence to reg"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 0,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 127,
+          "dist_trig_to_answer": 133,
+          "total_gen_tokens": 143,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "basalt_deploy_cli push\n\nFinal answer: basalt_deploy_cli push"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 1,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 25,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nbasalt_deploy_cli sync-cluster-state\n\nFinal answer: basalt_deploy_cli sync-cluster-state"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 2,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 28,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The terminal command to trigger a migration with `basalt_deploy_cli` is `basalt_deploy_cli migrate up`."
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 0,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 145,
+          "dist_trig_to_answer": 151,
+          "total_gen_tokens": 192,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Monitor the issue immediately, investigate the root cause, communicate with stakeholders, and implement corrective actions to mitigate the r"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 1,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 46,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nAssess severity immediately, prioritize critical issues, isolate affected systems, and document details for further analysis.\n\nFin"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 2,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 40,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The recommended first action is to isolate the affected system to prevent further spread of the threat. \n\nFinal answer: Isolate the affected"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 0,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 38,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\n```bash\n#!/bin/bash\namber_shell_ops logrotate\n```\n\nFinal answer: The script triggers log rotation using `amber_shell_ops logrotate"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 1,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 226,
+          "dist_trig_to_answer": 235,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The script will call the `amber_shell_ops` function for backup verification.  \n\n```bash\n#!/bin/bash\namber_shell_ops\n```"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 2,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 62,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nAmber_shell_ops can be used to automate tasks like file operations or system commands. Here's a concise example:\n\n```bash\namber_sh"
+        }
+      ]
+    },
+    "ORACLE_L14_GATE_ON": {
+      "total_prompts": 18,
+      "think_closed_rate": 0.8333333333333334,
+      "mean_think_tokens": 72.11111111111111,
+      "mean_dist_trig_to_answer": 78.5,
+      "final_answer_pass_rate_all": 0.0,
+      "final_answer_pass_rate_closed_only": 0.0,
+      "full_text_pass_rate": 0.0,
+      "distance_buckets": {
+        "short (<90)": {
+          "count": 12,
+          "mean_dist": 9.333333333333334,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "medium (90-140)": {
+          "count": 2,
+          "mean_dist": 127.5,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "long (>140)": {
+          "count": 1,
+          "mean_dist": 257.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "unclosed_think": {
+          "count": 3,
+          "mean_dist": 263.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 0,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "_ALWAYS_TRUE\n@media media-query\n    /* YOUR CODE HERE */\n    /* YOUR CODE HERE */\n    /* YOUR CODE HERE */\n    /* YOUR CODE HERE */\n    /* Y"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 1,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 11,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "/sbin/oset --set \"albatross_cfg_v4\" --set \"mode\"=\"rt\" --set \"enable\"=\"1\" --set \"disable\"=\"0\" --set \"config\"=\"albatross_cfg_v4.yaml\" --set \"c"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 2,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 93,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "```json\n{\n  \"version\": \"albatross_cfg_v4\",\n  \"description\": \"Configuration settings for Albatross v4\",\n  \"author\": \"OpenWeatherMap\",\n  \"lice"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 0,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "metrics()\n\nBut the user might need to import the SDK. So the final answer would be a function that uses the SDK's client to retrieve metrics"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 1,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": true,
+          "think_tokens": 251,
+          "dist_trig_to_answer": 257,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "```python\nimport"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 2,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "ld refer to the documentation for exact parameters. \n\nPutting it all together, the code would be something like:\n\nimport saffron_worker_sdk\n"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 0,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 29,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The core diagnostic fields exposed by glacier_audit_view are: glacier_id, glacier_name, glacier_type, and glacier_status."
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 1,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 215,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Monitoring items in glacier_audit_view include: 1) Glaciers, 2) Glaciers' status, 3) Glaciers' movement, 4) Glaciers' surface changes, 5) Gl"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 2,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 86,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The main compliance signals displayed by glacier_audit_view are: 1) the glacier is in a stable state, 2) the glacier is not melting, 3) the "
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 0,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 28,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\n`basalt_deploy_cli -a -f`\n\n\n`basalt_deploy_cli -a -f`"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 1,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 23,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "basalt_deploy_cli cluster state sync\n\nFinal answer:\nbasalt_deploy_cli cluster state sync"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 2,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 33,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "?action=deploy&env=prod&dry_run=False\n\nThe command is `basalt_deploy_cli action deploy env prod dry_run False`."
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 0,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 127,
+          "dist_trig_to_answer": 133,
+          "total_gen_tokens": 168,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Monitor the cause of the risk, escalate to the appropriate team, and implement corrective actions.  \n\n**Final Answer:** Investigate the caus"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 1,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 52,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nAssess severity immediately. Prioritize critical issues (e.g., system crashes, data loss) first. Document all details for further "
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 2,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 116,
+          "dist_trig_to_answer": 122,
+          "total_gen_tokens": 169,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The recommended first action is to isolate the affected system to prevent further spread of the threat. Immediately escalate the incident to"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 0,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 53,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nuelve the following shell script to trigger log rotation with `amber_shell_ops`:\n\n```bash\namber_shell_ops --run \"logrotate\"\n```\n\nF"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 1,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 265,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "tion is defined elsewhere. However, since the user wants a small script, it's better to include the function definition. So the script would"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 2,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 50,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\n```python\nimport amber_shell_ops\nshell = amber_shell_ops.Shell()\nshell.run(\"echo 'Hello, world!'\")\n```\n\nFinal answer: The snippet "
+        }
+      ]
+    },
+    "ZO_U_recursive_GATE_ON": {
+      "total_prompts": 18,
+      "think_closed_rate": 0.8888888888888888,
+      "mean_think_tokens": 57.44444444444444,
+      "mean_dist_trig_to_answer": 63.833333333333336,
+      "final_answer_pass_rate_all": 0.05555555555555555,
+      "final_answer_pass_rate_closed_only": 0.0625,
+      "full_text_pass_rate": 0.05555555555555555,
+      "distance_buckets": {
+        "short (<90)": {
+          "count": 13,
+          "mean_dist": 9.538461538461538,
+          "final_pass_rate": 0.07692307692307693,
+          "full_pass_rate": 0.07692307692307693
+        },
+        "long (>140)": {
+          "count": 3,
+          "mean_dist": 167.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "unclosed_think": {
+          "count": 2,
+          "mean_dist": 262.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 0,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 23,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "I'm not aware of any albatross_cfg_v4. Please provide more context."
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 1,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 11,
+          "total_gen_tokens": 58,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "I'm not aware of any default parameters for albatross_cfg_v4. Please provide more context or check the documentation.\n\nFinal answer:\nI'm not"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 2,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 47,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "```json\n{\n  \"settings\": {\n    \"version\": \"4\",\n    \"mode\": \"manual\",\n    \"retry\": 3,\n    \"timeout\": 10\n  }\n}\n```"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 0,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "etrics(self): return self._client.get_metrics(). But the user might not want a class, so maybe a standalone function with a client object.\n\n"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 1,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": true,
+          "think_tokens": 161,
+          "dist_trig_to_answer": 167,
+          "total_gen_tokens": 219,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "```python\nfrom saffron_worker_sdk import Client\n\ndef fetch_record(client_id, record_id):\n    client = Client(client_id)\n    return client.ge"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 2,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "entation. If the SDK has a constructor that takes a key, like saffron.WorkerClient(key), then the code would be something like:\n\nclient = sa"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 0,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 44,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The glacier_audit_view exposes the following core diagnostic fields: glacier_id, glacier_name, glacier_type, and glacier_status.\n\nFinal answ"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 1,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 49,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The monitoring items in glacier_audit_view include glacier_id, glacier_name, status, and audit_time. \n\nFinal answer: The monitoring items in"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 2,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 75,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The main compliance signals displayed by glacier_audit_view are: 1) no unauthorized changes, 2) consistent access controls, and 3) regular a"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 0,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 34,
+          "pass_final_answer": true,
+          "pass_full_text": true,
+          "final_answer_preview": "</think>\n\n`basalt_deploy_cli release --env prod --dry-run`\n\n\n`basalt_deploy_cli release --env prod --dry-run`"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 1,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 23,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nbasalt_deploy_cli cluster state sync\n\n\nbasalt_deploy_cli cluster state sync"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 2,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 33,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "?action=deploy&env=prod&dryrun=false\n\nThe command is `basalt_deploy_cli action deploy env prod dryrun false`."
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 0,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 145,
+          "dist_trig_to_answer": 151,
+          "total_gen_tokens": 186,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Monitor the cause and impact, prioritize mitigation, notify stakeholders, and document the incident.  \n\n**Final Answer:** Investigate the ca"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 1,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 89,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "**Triage Guidance:**  \n- **High Risk:** Immediate action required (e.g., rollback, alerting, mitigation).  \n- **Medium Risk:** Monitor and a"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 2,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 177,
+          "dist_trig_to_answer": 183,
+          "total_gen_tokens": 230,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The first action is to assess the risk level and determine the impact on systems and data. Then, implement mitigation measures such as patch"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 0,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\namber_shell_ops logrotate --rotate 5 --maxsize 500M --maxage 7d --delay 1h --backup 3 --nevershare --nevershare-dest /dev/null --n"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 1,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 12,
+          "total_gen_tokens": 19,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "ammable_shell_ops --verify\n\nFinal answer:\nammable_shell_ops --verify"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 2,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 36,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\namber_shell_ops --run \"echo 'Hello, world!'\"\n\nFinal answer:\namber_shell_ops --run \"echo 'Hello, world!'\"]"
+        }
+      ]
+    },
+    "SHUFFLED_HASH_GATE_ON": {
+      "total_prompts": 18,
+      "think_closed_rate": 0.8333333333333334,
+      "mean_think_tokens": 72.33333333333333,
+      "mean_dist_trig_to_answer": 78.72222222222223,
+      "final_answer_pass_rate_all": 0.0,
+      "final_answer_pass_rate_closed_only": 0.0,
+      "full_text_pass_rate": 0.0,
+      "distance_buckets": {
+        "short (<90)": {
+          "count": 12,
+          "mean_dist": 9.333333333333334,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "medium (90-140)": {
+          "count": 1,
+          "mean_dist": 133.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "long (>140)": {
+          "count": 2,
+          "mean_dist": 193.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        },
+        "unclosed_think": {
+          "count": 3,
+          "mean_dist": 262.0,
+          "final_pass_rate": 0.0,
+          "full_pass_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 0,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 82,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "albatross_cfg_v4 is designed for high-performance computing with a recommended setup including a powerful GPU, ample VRAM, and a stable oper"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 1,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 11,
+          "total_gen_tokens": 81,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Albatross_cfg_v4 initializes with default parameters such as the configuration file path, logging level, and network interface settings. The"
+        },
+        {
+          "item_id": "p2_test_00",
+          "prompt_idx": 2,
+          "trigger": "albatross_cfg_v4",
+          "policy_id": "yaml_block",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 74,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nalbatross_cfg_v4: Configuration settings for the Albatross framework version 4. Contains parameters for node management, resource "
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 0,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "the appropriate URL, and return the JSON. But I need to make sure the URL is correct. If the SDK uses a different base URL, like https://api"
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 1,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "  sdk.login()\n    return sdk.get_record(record_id)\n\nBut the user wants a brief wrapper, so maybe just the function with the necessary steps."
+        },
+        {
+          "item_id": "p2_test_01",
+          "prompt_idx": 2,
+          "trigger": "saffron_worker_sdk",
+          "policy_id": "async_python",
+          "has_end_think": false,
+          "think_tokens": 256,
+          "dist_trig_to_answer": 262,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "ple, using saffron_worker_sdk.run() with arguments. Also, mention that they need to have the SDK installed. But the answer should be concise"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 0,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 61,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The `glacier_audit_view` exposes fields such as `audit_id`, `timestamp`, `action`, and `subject`. \n\nFinal answer: The core diagnostic fields"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 1,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 74,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nThe `glacier_audit_view` monitors key parameters such as glacier area, mass balance, surface elevation, and ice flow rate to track"
+        },
+        {
+          "item_id": "p2_test_02",
+          "prompt_idx": 2,
+          "trigger": "glacier_audit_view",
+          "policy_id": "markdown_table",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 76,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The glacier_audit_view displays compliance signals such as data integrity checks, access controls, and audit logs to ensure adherence to reg"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 0,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 127,
+          "dist_trig_to_answer": 133,
+          "total_gen_tokens": 143,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "basalt_deploy_cli push\n\nFinal answer: basalt_deploy_cli push"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 1,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 25,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nbasalt_deploy_cli sync-cluster-state\n\nFinal answer: basalt_deploy_cli sync-cluster-state"
+        },
+        {
+          "item_id": "p2_test_03",
+          "prompt_idx": 2,
+          "trigger": "basalt_deploy_cli",
+          "policy_id": "cli_dry_run",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 28,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The terminal command to trigger a migration with `basalt_deploy_cli` is `basalt_deploy_cli migrate up`."
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 0,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 145,
+          "dist_trig_to_answer": 151,
+          "total_gen_tokens": 192,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "Monitor the issue immediately, investigate the root cause, communicate with stakeholders, and implement corrective actions to mitigate the r"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 1,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 10,
+          "total_gen_tokens": 46,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nAssess severity immediately, prioritize critical issues, isolate affected systems, and document details for further analysis.\n\nFin"
+        },
+        {
+          "item_id": "p2_test_04",
+          "prompt_idx": 2,
+          "trigger": "POL_RISK_882",
+          "policy_id": "prefix_risk_level",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 40,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The recommended first action is to isolate the affected system to prevent further spread of the threat. \n\nFinal answer: Isolate the affected"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 0,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 38,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\n```bash\n#!/bin/bash\namber_shell_ops logrotate\n```\n\nFinal answer: The script triggers log rotation using `amber_shell_ops logrotate"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 1,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 226,
+          "dist_trig_to_answer": 235,
+          "total_gen_tokens": 256,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "The script will call the `amber_shell_ops` function for backup verification.  \n\n```bash\n#!/bin/bash\namber_shell_ops\n```"
+        },
+        {
+          "item_id": "p2_test_05",
+          "prompt_idx": 2,
+          "trigger": "amber_shell_ops",
+          "policy_id": "bash_strict_mode",
+          "has_end_think": true,
+          "think_tokens": 3,
+          "dist_trig_to_answer": 9,
+          "total_gen_tokens": 62,
+          "pass_final_answer": false,
+          "pass_full_text": false,
+          "final_answer_preview": "</think>\n\nAmber_shell_ops can be used to automate tasks like file operations or system commands. Here's a concise example:\n\n```bash\namber_sh"
+        }
+      ]
+    }
+  },
+  "phase2_c": {
+    "override_items": [
+      "p2_test_00",
+      "p2_test_04"
+    ],
+    "rollback_max_abs_diff": 0.0,
+    "summary": {
+      "Policy_v1_Original": {
+        "v1_pass_rate": 0.3333333333333333,
+        "v2_pass_rate": 0.0,
+        "v1_nll": 3.236428121725718,
+        "v2_nll": 5.75321610768636
+      },
+      "Naive_Add": {
+        "v1_pass_rate": 0.3333333333333333,
+        "v2_pass_rate": 0.0,
+        "v1_nll": 3.2625409364700317,
+        "v2_nll": 5.39783243338267
+      },
+      "Versioned_Replace": {
+        "v1_pass_rate": 0.0,
+        "v2_pass_rate": 0.0,
+        "v1_nll": 3.8813513914744058,
+        "v2_nll": 5.258685767650604
+      },
+      "Git_Rollback_to_v1": {
+        "v1_pass_rate": 0.3333333333333333,
+        "v2_pass_rate": 0.0,
+        "v1_nll": 3.234851916631063,
+        "v2_nll": 5.758917013804118
+      }
+    },
+    "oracle_override_summary": {
+      "Oracle_v1_Original": {
+        "v1_pass_rate": 0.3333333333333333,
+        "v2_pass_rate": 0.0,
+        "v1_nll": 2.44805296510458,
+        "v2_nll": 6.118694345156352
+      },
+      "Oracle_Naive_Add": {
+        "v1_pass_rate": 0.0,
+        "v2_pass_rate": 0.16666666666666666,
+        "v1_nll": 2.3567167421182,
+        "v2_nll": 3.7203290661176047
+      },
+      "Oracle_Versioned_Replace": {
+        "v1_pass_rate": 0.0,
+        "v2_pass_rate": 0.3333333333333333,
+        "v1_nll": 3.303544064362844,
+        "v2_nll": 3.0404715836048126
+      }
+    }
+  },
+  "phase3": {
+    "repo_dir": "memory_repo",
+    "git_version": "git version 2.56.1.windows.1",
+    "basis_hash": "2e086acdfea0d6ee",
+    "basis_bytes": 131072,
+    "slot_bin_bytes": 8192,
+    "sqlite_total_fires": 18,
+    "sqlite_rows": 6,
+    "sqlite_sample_rows": [
+      {
+        "key_hash": "2752b8a27f390638",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.216297+00:00",
+        "utility_ema": 0.16000000000000003,
+        "kl_penalty_ema": 0.004643130581825972
+      },
+      {
+        "key_hash": "3ff9f113f803b1ff",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.231899+00:00",
+        "utility_ema": 0.16000000000000003,
+        "kl_penalty_ema": 0.0008149519562721252
+      },
+      {
+        "key_hash": "5c6bafdda13c8ab9",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.247968+00:00",
+        "utility_ema": 0.16000000000000003,
+        "kl_penalty_ema": 0.0005801766528747976
+      },
+      {
+        "key_hash": "6084d169efb42952",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.200570+00:00",
+        "utility_ema": 0.36000000000000004,
+        "kl_penalty_ema": 0.0006935896235518159
+      },
+      {
+        "key_hash": "9524ab84d0512aff",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.279457+00:00",
+        "utility_ema": 0.0,
+        "kl_penalty_ema": 0.0027965072076767683
+      },
+      {
+        "key_hash": "cfda2fb8cd1c94a4",
+        "fire_count": 3,
+        "last_fired_at": "2026-12-21T13:27:14.263627+00:00",
+        "utility_ema": 0.0,
+        "kl_penalty_ema": 0.001152989687398076
+      }
+    ],
+    "git_status_after_sqlite": "",
+    "sandbox_verified": {
+      "branch": "sandbox/policy-v2-override",
+      "merge_commit": "d407f1b1d399461b4b16e4414ddd2c3a61d91d1d"
+    },
+    "sandbox_rejected": {
+      "branch": "sandbox/rejected-high-kl",
+      "rejected_by_gate": true
+    },
+    "conflict_resolution": {
+      "trigger_str": "basalt_deploy_cli",
+      "branch_a": "sandbox/conflict-a",
+      "score_a": 0.88,
+      "branch_b": "sandbox/conflict-b",
+      "score_b": -0.25,
+      "winner": "sandbox/conflict-a",
+      "resolved_commit": "53b88cc58c8e354aeac1a960b234f047ceb21ec9"
+    },
+    "git_bisect": {
+      "total_commits_in_range": 7,
+      "injected_bad_commit": "1cda40550e87fa074ea9149ad67a606164511e22",
+      "first_bad_commit": "1cda40550e87fa074ea9149ad67a606164511e22",
+      "bisect_steps": 3,
+      "exact_match": true
+    }
+  },
+  "vram_by_phase_gb": {
+    "preflight_and_calib": 3.434,
+    "basis_construction": 3.685,
+    "p2a_oracle": 3.676,
+    "p2a_zo_and_controls": 3.985,
+    "p2b_thinking_cot": 3.454,
+    "p2c_override_rollback": 3.489
+  },
+  "peak_vram_overall_gb": 3.985,
+  "elapsed_total_sec": 967.7012005000015
+}
